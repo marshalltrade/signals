@@ -1,0 +1,9 @@
+{
+ "setupsChat": "-1005698560288",
+ "volumeChat": "-1005876556099",
+ "appLink": "https://t.me/MarshallTradeBot?startapp",
+ "volMin": 1.2,
+ "timeframes": ["15m", "1h", "4h"],
+ "symbols": ["BTCUSDT", "ETHUSDT", "BNBUSDT", "SOLUSDT", "XRPUSDT", "DOGEUSDT", "ADAUSDT", "TRXUSDT", "AVAXUSDT", "LINKUSDT",
+  "TONUSDT", "DOTUSDT", "LTCUSDT", "BCHUSDT", "NEARUSDT", "SUIUSDT", "APTUSDT", "UNIUSDT", "ZECUSDT", "PEPEUSDT"]
+}
