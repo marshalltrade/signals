@@ -10,8 +10,8 @@ try { state = JSON.parse(fs.readFileSync(STATE_FILE, "utf8")); } catch (e) {}
 var TOKEN = process.env.TELEGRAM_BOT_TOKEN || "";
 var TEST = process.env.TEST_MESSAGE === "true";
 var REST = ["https://data-api.binance.vision", "https://api.binance.com", "https://api1.binance.com"];
-var TFN = {"5m": "5м", "15m": "15м", "1h": "1ч", "4h": "4ч"};
-var TFMS = {"5m": 3e5, "15m": 9e5, "1h": 36e5, "4h": 144e5};
+var TFN = {"1m": "1м", "5m": "5м", "15m": "15м", "1h": "1ч", "4h": "4ч"};
+var TFMS = {"1m": 6e4, "5m": 3e5, "15m": 9e5, "1h": 36e5, "4h": 144e5};
 
 function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
 
@@ -95,7 +95,7 @@ async function main() {
         var prev = state[key];
         if (prev === undefined) { state[key] = lastT; console.log(key + ": инициализация"); continue; }
         if (lastT <= prev) continue;
-        var from = Math.max(prev, lastT - 2 * TFMS[tf]);
+        var from = Math.max(prev, lastT - 10 * TFMS[tf]);
         var R = engine.computeSMC(B);
         R.created.forEach(function (s) { if (B[s.created].t > from) setupsQ.push(setupMsg(sym, tf, s)); });
         R.events.forEach(function (ev) {
