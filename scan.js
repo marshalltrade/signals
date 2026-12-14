@@ -54,14 +54,15 @@ function setupMsg(sym, tf, s) {
     "<i>Инструмент анализа, не финансовый совет. Риск на сделку — не больше 1% депозита.</i>";
 }
 
-function volumeMsg(sym, tf, ev) {
+function volumeMsg(sym, tf, ev, risky) {
   var d = dec(ev.top);
-  return "📊 <b>Объём</b> · <b>" + nice(sym) + "</b> · " + TFN[tf] + "\n\n" +
+  return (risky ? "⚠️ <b>HIGH RISK</b> · " : "") + "📊 <b>Объём</b> · <b>" + nice(sym) + "</b> · " + TFN[tf] + "\n\n" +
     (ev.bull ? "🟢 Бычий" : "🔴 Медвежий") + " объёмный ордер-блок\n" +
     "Зона: <code>" + fmt(ev.btm, d) + " – " + fmt(ev.top, d) + "</code>\n" +
     (isFinite(ev.ratio) ? "Объём: x" + ev.ratio.toFixed(1) + " от среднего\n" : "") +
     "\n📈 <a href=\"" + cfg.appLink + "\">Открыть график Marshall</a>\n" +
-    tag(sym) + " #" + TFN[tf];
+    tag(sym) + " #" + TFN[tf] + (risky ? " #HighRisk" : "") +
+    (risky ? "\n\n<i>Младший таймфрейм: зона быстро отрабатывает или ломается. Высокий риск, только для опытных.</i>" : "");
 }
 
 async function send(chat, text) {
@@ -84,10 +85,13 @@ async function main() {
     await send(cfg.setupsChat, "✅ Marshall сигнальный бот подключён. Сюда будут приходить новые сетапы (LONG / SHORT) на 15м, 1ч и 4ч.");
     await send(cfg.volumeChat, "✅ Marshall сигнальный бот подключён. Сюда будут приходить новые объёмные ордер-блоки на 15м, 1ч и 4ч.");
   }
-  var setupsQ = [], volQ = [];
+  var tfs = cfg.timeframes.slice(), volOnly = {};
+  var fiveOn = Array.isArray(cfg.volOnlyTimeframes) && (!cfg.fiveMinUntil || Date.now() < Date.parse(cfg.fiveMinUntil));
+  if (fiveOn) cfg.volOnlyTimeframes.forEach(function (t) { tfs.push(t); volOnly[t] = true; });
+  var setupsQ = [], volQ = [], riskQ = [];
   for (var i = 0; i < cfg.symbols.length; i++) {
-    for (var k = 0; k < cfg.timeframes.length; k++) {
-      var sym = cfg.symbols[i], tf = cfg.timeframes[k], key = sym + "_" + tf;
+    for (var k = 0; k < tfs.length; k++) {
+      var sym = cfg.symbols[i], tf = tfs[k], key = sym + "_" + tf;
       try {
         var B = await klines(sym, tf);
         if (B.length < 300) { console.log(key + ": мало данных"); continue; }
@@ -97,17 +101,27 @@ async function main() {
         if (lastT <= prev) continue;
         var from = Math.max(prev, lastT - 10 * TFMS[tf]);
         var R = engine.computeSMC(B);
-        R.created.forEach(function (s) { if (B[s.created].t > from) setupsQ.push(setupMsg(sym, tf, s)); });
-        R.events.forEach(function (ev) {
-          if (B[ev.b].t > from && (!isFinite(ev.ratio) || ev.ratio >= cfg.volMin)) volQ.push(volumeMsg(sym, tf, ev));
-        });
+        if (volOnly[tf]) {
+          R.events.forEach(function (ev) {
+            if (B[ev.b].t > from && isFinite(ev.ratio) && ev.ratio >= (cfg.volMin5m || 2)) riskQ.push({r: ev.ratio, text: volumeMsg(sym, tf, ev, true)});
+          });
+        } else {
+          R.created.forEach(function (s) { if (B[s.created].t > from) setupsQ.push(setupMsg(sym, tf, s)); });
+          R.events.forEach(function (ev) {
+            if (B[ev.b].t > from && (!isFinite(ev.ratio) || ev.ratio >= cfg.volMin)) volQ.push(volumeMsg(sym, tf, ev, false));
+          });
+        }
         state[key] = lastT;
       } catch (e) { console.log(key + ": " + e.message); }
     }
   }
-  console.log("Сетапов: " + setupsQ.length + ", объёмов: " + volQ.length);
+  riskQ.sort(function (x, y) { return y.r - x.r; });
+  var riskFound = riskQ.length;
+  riskQ = riskQ.slice(0, cfg.max5mPerRun || 3);
+  console.log("Сетапов: " + setupsQ.length + ", объёмов: " + volQ.length + ", 5м high risk: " + riskQ.length + " из " + riskFound + (fiveOn ? "" : " (5м выключен)"));
   for (var a = 0; a < setupsQ.length; a++) { await send(cfg.setupsChat, setupsQ[a]); await sleep(3100); }
   for (var b = 0; b < volQ.length; b++) { await send(cfg.volumeChat, volQ[b]); await sleep(3100); }
+  for (var c = 0; c < riskQ.length; c++) { await send(cfg.volumeChat, riskQ[c].text); await sleep(3100); }
   fs.writeFileSync(STATE_FILE, JSON.stringify(state, null, 1) + "\n");
 }
 
