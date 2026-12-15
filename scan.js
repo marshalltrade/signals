@@ -41,17 +41,18 @@ function fmt(p, d) { return Number(p).toFixed(d); }
 function nice(sym) { return sym.replace(/USDT$/, "/USDT"); }
 function tag(sym) { return "#" + sym.replace(/USDT$/, ""); }
 
-function setupMsg(sym, tf, s) {
+function setupMsg(sym, tf, s, risky) {
   var d = dec(s.entry), long = s.dir === 1;
-  return (long ? "🟢 <b>LONG</b>" : "🔴 <b>SHORT</b>") + " · <b>" + nice(sym) + "</b> · " + TFN[tf] + "\n\n" +
+  return (risky ? "⚠️ <b>HIGH RISK</b> · " : "") + (long ? "🟢 <b>LONG</b>" : "🔴 <b>SHORT</b>") + " · <b>" + nice(sym) + "</b> · " + TFN[tf] + "\n\n" +
     "Вход: <code>" + fmt(s.entry, d) + "</code> (лимит, середина ордер-блока)\n" +
     "Стоп: <code>" + fmt(s.sl, d) + "</code>\n" +
     "TP1 (1.5R): <code>" + fmt(s.tp1, d) + "</code>\n" +
     "TP2 (3R): <code>" + fmt(s.tp2, d) + "</code>\n" +
     (isFinite(s.ratio) ? "Объём блока: x" + s.ratio.toFixed(1) + " от среднего\n" : "") +
     "\n📈 <a href=\"" + cfg.appLink + "\">Открыть график Marshall</a>\n" +
-    tag(sym) + " #" + TFN[tf] + " #" + (long ? "LONG" : "SHORT") + "\n\n" +
-    "<i>Инструмент анализа, не финансовый совет. Риск на сделку — не больше 1% депозита.</i>";
+    tag(sym) + " #" + TFN[tf] + " #" + (long ? "LONG" : "SHORT") + (risky ? " #HighRisk" : "") + "\n\n" +
+    (risky ? "<i>Младший таймфрейм 5м: высокий риск, сетап быстро отрабатывает или ломается.</i>\n" : "") +
+"<i>Инструмент анализа, не финансовый совет. Риск на сделку — не больше 1% депозита.</i>";
 }
 
 function volumeMsg(sym, tf, ev, risky) {
@@ -102,6 +103,7 @@ async function main() {
         var from = Math.max(prev, lastT - 10 * TFMS[tf]);
         var R = engine.computeSMC(B);
         if (volOnly[tf]) {
+          if (cfg.fiveMinSetups) R.created.forEach(function (s) { if (B[s.created].t > from) setupsQ.push(setupMsg(sym, tf, s, true)); });
           R.events.forEach(function (ev) {
             if (B[ev.b].t > from && isFinite(ev.ratio) && ev.ratio >= (cfg.volMin5m || 2)) riskQ.push({r: ev.ratio, text: volumeMsg(sym, tf, ev, true)});
           });
