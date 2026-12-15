@@ -7,7 +7,8 @@
 "volOnlyTimeframes": ["5m"],
 "volMin5m": 2.0,
 "max5mPerRun": 3,
-"fiveMinUntil": "2026-12-14T17:00:00Z",
+"fiveMinUntil": "2026-12-16T17:00:00Z",
+"fiveMinSetups": true,
 "symbols": ["BTCUSDT", "ETHUSDT", "BNBUSDT", "SOLUSDT", "XRPUSDT", "DOGEUSDT", "ADAUSDT", "TRXUSDT", "AVAXUSDT", "LINKUSDT",
 "TONUSDT", "DOTUSDT", "LTCUSDT", "BCHUSDT", "NEARUSDT", "SUIUSDT", "APTUSDT", "UNIUSDT", "ZECUSDT", "PEPEUSDT"]
 }
