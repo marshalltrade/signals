@@ -30,8 +30,13 @@ async function get(path) {
 }
 // свечи с t0 по t1, закрытые
 async function candles(sym, tf, t0, t1) {
-  const ms = S.MS[tf], span = Math.min(1000 * ms, 90 * 864e5), old = tf === '1d', lim = old ? 200 : 1000, jobs = [];
-  for (let t = t0; t < t1; t += span) jobs.push(get(`${old ? 'history-candles' : 'candles'}?symbol=${sym}USDT&productType=usdt-futures&granularity=${GR[tf]}&startTime=${t}&endTime=${Math.min(t + span, t1)}&limit=${lim}`));
+  const ms = S.MS[tf], jobs = [], edge = now() - { '1m': 25, '5m': 25, '1h': 38, '4h': 200, '1d': 0 }[tf] * 864e5;
+  for (let t = t0; t < t1;) {
+    // свежее берем большими порциями, старое из архива; края с запасом, лишнее отсекаем ниже
+    const old = t < edge, to = Math.min(t + Math.min((old ? 190 : 990) * ms, 80 * 864e5), t1);
+    jobs.push(get(`${old ? 'history-candles' : 'candles'}?symbol=${sym}USDT&productType=usdt-futures&granularity=${GR[tf]}&startTime=${t - ms}&endTime=${to + ms}&limit=${old ? 200 : 1000}`));
+    t = to;
+  }
   const m = new Map();
   for (const a of await Promise.all(jobs)) for (const c of a) if (+c[0] >= t0 && +c[0] < t1 && +c[0] + ms <= now()) m.set(+c[0], c);
   return [...m.keys()].sort((a, b) => a - b).map(k => m.get(k).slice(0, 5).map(Number));
@@ -114,7 +119,8 @@ async function check() {
   for (const s of cfg.symbols) try {
     const [h1, h4, m5] = await Promise.all([bars(s, '1h', 1980), bars(s, '4h', 540), bars(s, '5m', 8000)]);
     const e = S.entries(m5, h1, h4, btc4, S.windows(h1, h4, btcD)).filter(x => x.t > now() - 15 * 864e5);
-    console.log(s, h1.T.length, h4.T.length, m5.T.length, e.map(x => bkk(x.t - 144e5).slice(5) + (x.d > 0 ? 'L' : 'S') + px(x.e)).join(' '));
+    const gap = (o, ms) => { let g = 0; for (let i = 1; i < o.T.length; i++) if (o.T[i] - o.T[i - 1] !== ms) g++; return g; };
+    console.log(s, h1.T.length, h4.T.length, m5.T.length, 'дыр', gap(h1, 36e5) + gap(h4, 144e5) + gap(m5, 3e5), 'до', bkk(m5.T[m5.T.length - 1] + 3e5).slice(11), e.map(x => bkk(x.t - 144e5).slice(5) + (x.d > 0 ? 'L' : 'S') + px(x.e)).join(' '));
   } catch (e) { console.log(s, e.message); }
 }
 async function main() {
