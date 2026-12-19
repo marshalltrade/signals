@@ -1,0 +1,12 @@
+{
+  "chat": "-1005826911872",
+  "startBalance": 10000,
+  "riskPct": 1,
+  "maxOpen": 10,
+  "maxPerCoin": 2,
+  "feePct": 0.05,
+  "stopSlipPct": 0.02,
+  "maxDelayMin": 20,
+  "reportHourBkk": 9,
+  "symbols": ["BTC","ETH","SOL","BNB","XRP","LTC","DOGE","ADA","LINK","AVAX","ZEC","LISTA","PEPE","WLD","ENA","NEAR","UNI","TAO","SUI","STRK","FIL","AAVE","TRUMP","GALA","VIRTUAL","BCH","ONDO","EGLD","XLM","ALGO","INJ","ARB","ZRO","TRX","HBAR","SHIB","ZIL"]
+}
