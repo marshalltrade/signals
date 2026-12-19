@@ -1,0 +1,18 @@
+{
+ "started": 1797701229505,
+ "balance": 10000,
+ "peak": 10000,
+ "maxDD": 0,
+ "open": [],
+ "closed": [],
+ "skipped": [],
+ "all": [],
+ "allDone": {
+  "n": 0,
+  "win": 0,
+  "r": 0
+ },
+ "seen": {},
+ "report": "",
+ "last": 1797701234620
+}
