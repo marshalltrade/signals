@@ -1,9 +1,9 @@
-// Демо-бот Marshall Clean 3.2. Виртуальные сделки по живым ценам Binance (спот), без биржевого счета и без реальных денег.
+// Демо-бот Marshall Clean 3.2. Виртуальные сделки по живым ценам фьючерсов Bitget, без биржевого счета и без реальных денег.
 const fs = require('fs');
 const S = require('./strat.js');
 const cfg = JSON.parse(fs.readFileSync('config.json', 'utf8'));
 const FILE = 'demo.json';
-const REST = ['https://data-api.binance.vision', 'https://api.binance.com', 'https://api1.binance.com'];
+const API = 'https://api.bitget.com/api/v2/mix/market/', GR = { '1m': '1m', '5m': '5m', '1h': '1H', '4h': '4H', '1d': '1Dutc' };
 const TOKEN = process.env.TELEGRAM_BOT_TOKEN || '', CHAT = process.env.DEMO_CHAT_ID || cfg.chat;
 const now = () => Date.now();
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -15,20 +15,31 @@ catch (e) {
   st = { started: now(), balance: cfg.startBalance, peak: cfg.startBalance, maxDD: 0, open: [], closed: [], skipped: [], all: [], allDone: { n: 0, win: 0, r: 0 }, seen: {}, report: '' };
 }
 
+let slot = 0;
 async function get(path) {
-  for (let k = 0; k < 2; k++) for (const h of REST) {
-    try { const r = await fetch(h + path); if (r.ok) return await r.json(); console.log('HTTP', r.status, h); } catch (e) { console.log('ERR', h, e.message); }
+  let err = '';
+  for (let k = 0; k < 5; k++) {
+    slot = Math.max(slot, now()) + 70; await sleep(slot - now() > 0 ? slot - now() : 0); // не больше 15 запросов в секунду
+    try {
+      const r = await fetch(API + path), j = await r.json().catch(() => ({}));
+      if (r.ok && j.code === '00000') return j.data || [];
+      err = r.status + ' ' + (j.msg || ''); await sleep(r.status === 429 ? 2000 : 600);
+    } catch (e) { err = e.message; await sleep(1000); }
   }
-  throw new Error('Binance недоступен: ' + path);
+  throw new Error('Bitget: ' + err + ' ' + path);
+}
+// свечи с t0 по t1, закрытые
+async function candles(sym, tf, t0, t1) {
+  const ms = S.MS[tf], span = Math.min(1000 * ms, 90 * 864e5), old = tf === '1d', lim = old ? 200 : 1000, jobs = [];
+  for (let t = t0; t < t1; t += span) jobs.push(get(`${old ? 'history-candles' : 'candles'}?symbol=${sym}USDT&productType=usdt-futures&granularity=${GR[tf]}&startTime=${t}&endTime=${Math.min(t + span, t1)}&limit=${lim}`));
+  const m = new Map();
+  for (const a of await Promise.all(jobs)) for (const c of a) if (+c[0] >= t0 && +c[0] < t1 && +c[0] + ms <= now()) m.set(+c[0], c);
+  return [...m.keys()].sort((a, b) => a - b).map(k => m.get(k).slice(0, 5).map(Number));
 }
 // последние n закрытых свечей
 async function bars(sym, tf, n) {
-  const ms = S.MS[tf], end = Math.floor(now() / ms) * ms, jobs = [];
-  for (let t = end - n * ms; t < end; t += 1000 * ms) jobs.push(get(`/api/v3/klines?symbol=${sym}USDT&interval=${tf}&startTime=${t}&endTime=${Math.min(t + 1000 * ms, end) - 1}&limit=1000`));
-  const m = new Map();
-  for (const a of await Promise.all(jobs)) for (const c of a) if (c[0] + ms <= now()) m.set(c[0], c);
-  const ks = [...m.keys()].sort((a, b) => a - b), o = {};
-  'TOHLC'.split('').forEach((k, z) => { o[k] = Float64Array.from(ks, t => +m.get(t)[z]); });
+  const ms = S.MS[tf], end = Math.floor(now() / ms) * ms, a = await candles(sym, tf, end - n * ms, end), o = {};
+  'TOHLC'.split('').forEach((k, z) => { o[k] = Float64Array.from(a, c => c[z]); });
   return o;
 }
 async function pool(list, n, fn) { let i = 0; await Promise.all(Array.from({ length: n }, async () => { while (i < list.length) await fn(list[i++]); })); }
@@ -50,15 +61,15 @@ async function say(text) {
 const msgs = [];
 // 1. Открытые позиции: минутные свечи с момента последней проверки, при споре внутри минуты считаем стоп
 async function manage(p, done_) {
-  for (;;) {
-    const k = await get(`/api/v3/klines?symbol=${p.s}USDT&interval=1m&startTime=${p.checked}&limit=1000`);
-    const done = k.filter(c => c[0] >= p.checked && c[0] + 6e4 <= now());
-    for (const c of done) {
-      const hi = +c[2], lo = +c[3], hs = p.d === 1 ? lo <= p.sl : hi >= p.sl, ht = p.d === 1 ? hi >= p.tp : lo <= p.tp;
+  const end = Math.floor(now() / 6e4) * 6e4;
+  while (p.checked < end) {
+    const to = Math.min(p.checked + 1000 * 6e4, end);
+    for (const c of await candles(p.s, '1m', p.checked, to)) {
+      const hi = c[2], lo = c[3], hs = p.d === 1 ? lo <= p.sl : hi >= p.sl, ht = p.d === 1 ? hi >= p.tp : lo <= p.tp;
       p.checked = c[0] + 6e4;
       if (hs || ht) { (done_ || close)(p, hs ? p.sl * (1 - p.d * cfg.stopSlipPct / 100) : p.tp, c[0] + 6e4, hs ? 'стоп' : 'тейк'); return; }
     }
-    if (done.length < 1000) return;
+    p.checked = to;
   }
 }
 function close(p, x, t, why) {
@@ -70,14 +81,14 @@ function close(p, x, t, why) {
 }
 // 2. Новый сигнал: вход по текущей цене, стоп и тейк из сигнала
 async function signal(s, x) {
-  const e = +(await get(`/api/v3/ticker/price?symbol=${s}USDT`)).price;
+  const e = +(await get(`ticker?symbol=${s}USDT&productType=usdt-futures`))[0].lastPr;
   const ok = (e - x.sl) * x.d > 0 && (x.tp - e) * x.d > 0;
   if (ok) st.all.push({ s, d: x.d, e, sl: x.sl, tp: x.tp, checked: Math.ceil(now() / 6e4) * 6e4 });
   const skip = why => { st.skipped.push({ s, d: x.d, t: x.t, why }); if (st.skipped.length > 200) st.skipped.shift(); console.log('пропуск', s, why); };
   if (st.open.filter(p => p.s === s).length >= cfg.maxPerCoin) return skip('по монете уже позиций: ' + cfg.maxPerCoin);
   if (st.open.length >= cfg.maxOpen) return skip('занято позиций: ' + cfg.maxOpen);
   if (!ok) return skip('цена уже за стопом или тейком');
-  const risk = st.balance * cfg.riskPct / 100, qty = Math.min(risk / Math.abs(e - x.sl), st.balance / e), t = now();
+  const risk = st.balance * cfg.riskPct / 100, qty = Math.min(risk / Math.abs(e - x.sl), st.balance * cfg.maxLeverage / e), t = now();
   st.open.push({ s, d: x.d, t, e, sl: x.sl, tp: x.tp, qty, risk: qty * Math.abs(e - x.sl), checked: Math.ceil(t / 6e4) * 6e4 });
   msgs.push(`🧪 <b>ДЕМО</b> · ${x.d === 1 ? '🟢 LONG' : '🔴 SHORT'} · <b>${s}/USDT</b> · 5м\n\nВход: <code>${px(e)}</code>\nСтоп: <code>${px(x.sl)}</code> (${(Math.abs(e - x.sl) / e * 100).toFixed(2)}%)\nТейк: <code>${px(x.tp)}</code>\nРиск: ${cfg.riskPct}% счёта\nОткрыто позиций: ${st.open.length} из ${cfg.maxOpen}\n\n<i>Виртуальная сделка, реальных денег нет.</i>`);
 }
@@ -96,20 +107,25 @@ function report() {
   msgs.push(`🧪 <b>ДЕМО 3.2: итог на ${day}</b>\n\nСделок за сутки: ${part(since(24))}\n${b.getUTCDay() === 1 ? 'За неделю: ' + part(since(168)) + '\n' : ''}С начала теста: ${part(st.closed)}\nОткрыто сейчас: ${st.open.length}${st.open.length ? ' (' + st.open.map(p => p.s + (p.d === 1 ? ' LONG' : ' SHORT')).join(', ') + ')' : ''}\n\nСчёт: <b>${st.balance.toFixed(2)} USDT</b> (${sg((st.balance / cfg.startBalance - 1) * 100)}%)\nМаксимальная просадка: ${st.maxDD.toFixed(1)}%\nВсе сигналы без лимита: ${st.allDone.n ? `${st.allDone.n}, в плюс ${Math.round(100 * st.allDone.win / st.allDone.n)}%, ${sg(st.allDone.r, 1)}R` : 'пока нет'}`);
 }
 
-// какие фьючерсные данные видны с этого сервера
-async function probe() {
-  const H = { binance: 'https://fapi.binance.com/fapi/v1/klines?symbol=ETHUSDT&interval=5m&limit=2', bybit: 'https://api.bybit.com/v5/market/kline?category=linear&symbol=ETHUSDT&interval=5&limit=2', okx: 'https://www.okx.com/api/v5/market/candles?instId=ETH-USDT-SWAP&bar=5m&limit=2', bitget: 'https://api.bitget.com/api/v2/mix/market/candles?symbol=ETHUSDT&productType=usdt-futures&granularity=5m&limit=2', gate: 'https://api.gateio.ws/api/v4/futures/usdt/candlesticks?contract=ETH_USDT&interval=5m&limit=2' };
-  for (const k in H) try { const r = await fetch(H[k]); console.log('фьючерсы', k, r.status, (await r.text()).slice(0, 140)); } catch (e) { console.log('фьючерсы', k, e.message); }
+// проверка данных: сигналы за последние 15 дней
+async function check() {
+  const [btcD, btc4] = await Promise.all([bars('BTC', '1d', 360), bars('BTC', '4h', 540)]);
+  console.log('BTC свечей: день', btcD.T.length, '4ч', btc4.T.length);
+  for (const s of cfg.symbols) try {
+    const [h1, h4, m5] = await Promise.all([bars(s, '1h', 1980), bars(s, '4h', 540), bars(s, '5m', 8000)]);
+    const e = S.entries(m5, h1, h4, btc4, S.windows(h1, h4, btcD)).filter(x => x.t > now() - 15 * 864e5);
+    console.log(s, h1.T.length, h4.T.length, m5.T.length, e.map(x => bkk(x.t - 144e5).slice(5) + (x.d > 0 ? 'L' : 'S') + px(x.e)).join(' '));
+  } catch (e) { console.log(s, e.message); }
 }
 async function main() {
-  if (process.env.TEST_MESSAGE === 'true') await probe();
+  if (process.env.TEST_MESSAGE === 'true') await check();
   for (const p of st.open.slice()) { try { await manage(p); } catch (e) { console.log(p.s, e.message); } }
   for (const p of st.all.slice()) { try { await manage(p, closeAll); } catch (e) { console.log(p.s, e.message); } }
-  const [btcD, btc4] = await Promise.all([bars('BTC', '1d', 1000), bars('BTC', '4h', 1000)]);
+  const [btcD, btc4] = await Promise.all([bars('BTC', '1d', 360), bars('BTC', '4h', 540)]);
   const found = []; let active = 0, fail = 0;
   await pool(cfg.symbols, 5, async s => {
     try {
-      const [h1, h4] = await Promise.all([bars(s, '1h', 2000), bars(s, '4h', 1000)]);
+      const [h1, h4] = await Promise.all([bars(s, '1h', 1980), bars(s, '4h', 540)]);
       if (h1.T.length < 500 || h4.T.length < 250) return;
       const win = S.windows(h1, h4, btcD).filter(w => w.from <= now() && w.to > now() - 36e5);
       if (!win.length) return;
