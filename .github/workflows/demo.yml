@@ -1,8 +1,12 @@
 name: Marshall demo 3.2
 
 on:
+  # сразу после каждого запуска сигнального бота; расписание - запасной вариант
+  workflow_run:
+    workflows: ["Marshall signals"]
+    types: [completed]
   schedule:
-    - cron: "1-59/5 * * * *"
+    - cron: "4-59/15 * * * *"
   workflow_dispatch:
     inputs:
       test:
