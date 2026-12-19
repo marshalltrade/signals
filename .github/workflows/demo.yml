@@ -1,0 +1,46 @@
+name: Marshall demo 3.2
+
+on:
+  schedule:
+    - cron: "1-59/5 * * * *"
+  workflow_dispatch:
+    inputs:
+      test:
+        description: "Отправить тестовое сообщение"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: marshall-demo
+  cancel-in-progress: false
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: demo
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Strategy from secret
+        run: printf '%s' "$STRATEGY_JS" > strat.js
+        env:
+          STRATEGY_JS: ${{ secrets.STRATEGY_JS }}
+      - name: Demo trading
+        run: node demo.js
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TEST_MESSAGE: ${{ inputs.test }}
+      - name: Save journal
+        run: |
+          git config user.name "marshall-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add demo.json
+          git diff --cached --quiet || (git commit -m "demo" && git pull --rebase && git push)
