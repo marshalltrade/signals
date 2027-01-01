@@ -18,7 +18,7 @@ const T = {
     nick: n => 'Принял ник: ' + n + '\nОткроем доступ и напишем сюда. Если ошибся в нике, пришли правильный.',
     question: 'Сообщение получил, передал команде. Ответ придёт в этот чат.',
     ask: 'Напиши свой вопрос одним сообщением, ответ придёт сюда.',
-    pay: 'Marshall Pro: все закрытые индикаторы, любая монета и таймфрейм, помощь с настройкой.\n\n' + (cfg.priceRu ? 'Стоимость: ' + cfg.priceRu + '\n\n' : '') + (cfg.payLink ? '1. Нажми «Оплатить» и оплати звёздами Telegram.\n2. Пришли сюда ник на TradingView.\n3. Откроем доступ и напишем.' : 'Запрос передал команде, стоимость и ссылка на оплату придут сюда. Оплата звёздами Telegram.\n\nЕсли ещё не присылал ник на TradingView, пришли его сейчас.'),
+    pay: 'Marshall Pro: все закрытые индикаторы, любая монета и таймфрейм, помощь с настройкой.\n\nЕсть два срока: месяц и год, за год выходит дешевле. Напиши, какой нужен, и пришли ник на TradingView. Ответит живой человек.',
     open: (d, n) => 'Доступ к Marshall Signal открыт' + (n ? ' для ' + n : '') + ', до ' + d + '.\n\nГде найти: TradingView, график, «Индикаторы», раздел «По приглашению» (Invite-only). Если его не видно, обнови страницу.\n\nНачни с 15м или 1ч. Не получается? Напиши сюда.',
     paid: d => 'Оплата получена, спасибо! Pro активен до ' + d + '.\n\nИндикаторы лежат в TradingView: «Индикаторы», раздел «По приглашению» (Invite-only). За 3 дня до конца срока напомню.',
     soonT: d => 'Пробный доступ к Marshall Signal закончится ' + d + '.\n\nЕсли индикатор пригодился, оформи Pro, тогда он не пропадёт с графика. Если что-то не понравилось, напиши, нам это важно.',
@@ -26,7 +26,7 @@ const T = {
     soonP: d => 'Pro активен до ' + d + '. Продли заранее, чтобы индикаторы не пропали с графика.',
     endP: 'Срок Pro закончился. Продлить можно в любой момент, индикаторы вернутся на тот же ник.',
     stop: 'Понял, напоминаний больше не будет. Писать сюда можно как обычно.',
-    b: { app: '📈 График и сетапы', trial: '🎁 7 дней бесплатно', pro: '⭐ Что входит в Pro', free: '🧩 Бесплатные индикаторы', base: '📘 Как читать график', ch: '📣 Канал', buy: '⭐ Оформить Pro', pay: '💳 Оплатить' }
+    b: { app: '📈 График и сетапы', trial: '🎁 7 дней бесплатно', pro: '⭐ Что входит в Pro', free: '🧩 Бесплатные индикаторы', base: '📘 Как читать график', ch: '📣 Канал', buy: '⭐ Оформить Pro' }
   },
   en: {
     hello: 'Hi! This is Marshall Trade.\n\nThe app has a live chart with Marshall Signal setups, markup and a risk calculator. It is free (in Russian for now).\n\nWant the indicator on your own TradingView? Send your TradingView username here and we will open Marshall Signal for 7 days.\n\nHave a question? Just type it. A real person answers, so it may take a while.',
@@ -35,7 +35,7 @@ const T = {
     nick: n => 'Got your username: ' + n + '\nWe will open access and write here. If you made a typo, send the right one.',
     question: 'Got your message and passed it to the team. The answer will come to this chat.',
     ask: 'Type your question in one message, the answer will come here.',
-    pay: 'Marshall Pro: all closed indicators, any coin and timeframe, help with setup.\n\n' + (cfg.priceEn ? 'Price: ' + cfg.priceEn + '\n\n' : '') + (cfg.payLink ? '1. Tap Pay and pay with Telegram Stars.\n2. Send your TradingView username here.\n3. We will open access and write to you.' : 'Your request went to the team, the price and payment link will come here. Payment is in Telegram Stars.\n\nIf you have not sent your TradingView username yet, send it now.'),
+    pay: 'Marshall Pro: all closed indicators, any coin and timeframe, help with setup.\n\nThere are two terms: a month and a year, a year costs less. Tell us which one you need and send your TradingView username. A real person will answer.',
     open: (d, n) => 'Access to Marshall Signal is open' + (n ? ' for ' + n : '') + ', until ' + d + '.\n\nWhere to find it: TradingView chart, Indicators, Invite-only scripts. If it is not there, refresh the page.\n\nStart with 15m or 1h. Any trouble? Write here.',
     paid: d => 'Payment received, thank you! Pro is active until ' + d + '.\n\nFind the indicators in TradingView: Indicators, Invite-only scripts. I will remind you 3 days before the end.',
     soonT: d => 'Your Marshall Signal trial ends on ' + d + '.\n\nIf the indicator was useful, get Pro and it stays on your chart. If something was wrong, tell us, it matters.',
@@ -43,7 +43,7 @@ const T = {
     soonP: d => 'Pro is active until ' + d + '. Renew in advance so the indicators stay on your chart.',
     endP: 'Your Pro has ended. You can renew any time, the indicators come back to the same username.',
     stop: 'Got it, no more reminders. You can still write here as usual.',
-    b: { app: '📈 Live chart', trial: '🎁 7 days free', pro: '⭐ What is in Pro', free: '🧩 Free indicators', base: '📘 How to read it', ch: '📣 Channel', buy: '⭐ Get Pro', pay: '💳 Pay' }
+    b: { app: '📈 Live chart', trial: '🎁 7 days free', pro: '⭐ What is in Pro', free: '🧩 Free indicators', base: '📘 How to read it', ch: '📣 Channel', buy: '⭐ Get Pro' }
   }
 };
 // Кнопки открывают нужный экран приложения сразу, боту для этого просыпаться не надо
@@ -51,7 +51,7 @@ const web = (text, tab) => ({ text, web_app: { url: APP + (tab ? '?tab=' + tab :
 const kb = {
   menu: L => ({ inline_keyboard: [[web(L.b.app)], [web(L.b.trial, 'pro'), web(L.b.free, 'ind')], [web(L.b.base, 'base'), { text: L.b.ch, url: cfg.channel }]] }),
   buy: L => ({ inline_keyboard: [[{ text: L.b.buy, url: 'https://t.me/MarshallTradeBot?start=pay' }], [web(L.b.pro, 'pro')]] }),
-  pay: L => ({ inline_keyboard: [...(cfg.payLink ? [[{ text: L.b.pay, url: cfg.payLink }]] : []), [web(L.b.pro, 'pro')]] })
+  pay: L => ({ inline_keyboard: [[web(L.b.pro, 'pro')]] })
 };
 
 // Сроки доступа. Репозиторий публичный, поэтому файл зашифрован ключом из токена бота.
