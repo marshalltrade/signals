@@ -12,7 +12,7 @@ const MAX_PER_USER = 5;
 const APP = cfg.appUrl, DAY = 864e5;
 const T = {
   ru: {
-    hello: 'Привет! Это Marshall Trade.\n\nВ приложении живой график с сетапами Marshall Signal, разметка и калькулятор риска. Это бесплатно.\n\nХочешь индикатор на свой TradingView? Пришли сюда свой ник на TradingView, откроем Marshall Signal на 7 дней.\n\nЕсть вопрос? Просто напиши. Отвечает живой человек, поэтому не мгновенно.',
+    hello: 'Привет! Это Marshall Trade. Рад, что ты здесь.\n\nШаг 1. Открой приложение: там видно, куда смотрит рынок и где сейчас вход, стоп и тейки.\n\nШаг 2. Понравится, поставь Marshall Signal на свой TradingView. Первые 7 дней бесплатно, карта не нужна. Нажми «7 дней бесплатно на моём графике» или просто пришли сюда свой ник TradingView.\n\nЕсть вопрос? Напиши его здесь, ответит живой человек.',
     trial: 'Пробный доступ к Marshall Signal: 7 дней, без карты.\n\nПришли одним сообщением свой ник на TradingView, например: Trader_123\n\nНик виден в TradingView, если нажать на свой профиль.',
     had: 'Пробный период у тебя уже был, он даётся один раз. Чтобы пользоваться дальше, оформи Pro.',
     nick: n => 'Принял ник: ' + n + '\nОткроем доступ и напишем сюда. Если ошибся в нике, пришли правильный.',
@@ -27,10 +27,10 @@ const T = {
     endP: 'Срок Pro закончился. Продлить можно в любой момент, индикаторы вернутся на тот же ник.',
     stop: 'Понял, больше не присылаю. Писать сюда можно как обычно.',
     wa: 'Готово. Завтра пришлю первое: как читать сетап за минуту.\n\nВсего будет 4 коротких сообщения за 12 дней. Не понравится, напиши /stop.',
-    b: { app: '📈 График и сетапы', trial: '🎁 7 дней бесплатно', pro: '⭐ Что входит в Pro', free: '🧩 Бесплатные индикаторы', base: '📘 Как читать график', ch: '📣 Канал', buy: '⭐ Оформить Pro' }
+    b: { mine: '🎁 7 дней бесплатно на моём графике', app: '📈 Открыть рынок сегодня', trial: '🎁 7 дней бесплатно', pro: '⭐ Что входит в Pro', free: '🧩 Бесплатные индикаторы', base: '📘 Как читать график', ch: '📣 Канал', buy: '⭐ Оформить Pro' }
   },
   en: {
-    hello: 'Hi! This is Marshall Trade.\n\nThe app has a live chart with Marshall Signal setups, markup and a risk calculator. It is free (in Russian for now).\n\nWant the indicator on your own TradingView? Send your TradingView username here and we will open Marshall Signal for 7 days.\n\nHave a question? Just type it. A real person answers, so it may take a while.',
+    hello: 'Hi! This is Marshall Trade, good to see you.\n\nStep 1. Open the app: it shows where the market points and where the entry, stop and targets are (in Russian for now).\n\nStep 2. Like it? Put Marshall Signal on your own TradingView. The first 7 days are free, no card. Tap the 7 days button or just send your TradingView username here.\n\nHave a question? Type it here, a real person answers.',
     trial: 'Trial access to Marshall Signal: 7 days, no card.\n\nSend your TradingView username in one message, for example: Trader_123',
     had: 'You have already had the trial, it is given once. To keep using it, get Pro.',
     nick: n => 'Got your username: ' + n + '\nWe will open access and write here. If you made a typo, send the right one.',
@@ -45,7 +45,7 @@ const T = {
     endP: 'Your Pro has ended. You can renew any time, the indicators come back to the same username.',
     stop: 'Got it, I will not send more. You can still write here as usual.',
     wa: 'Done. Tomorrow I will send the first one: how to read a setup in a minute.\n\nFour short messages over 12 days. Not for you? Send /stop.',
-    b: { app: '📈 Live chart', trial: '🎁 7 days free', pro: '⭐ What is in Pro', free: '🧩 Free indicators', base: '📘 How to read it', ch: '📣 Channel', buy: '⭐ Get Pro' }
+    b: { mine: '🎁 7 days free on my chart', app: '📈 Open the app', trial: '🎁 7 days free', pro: '⭐ What is in Pro', free: '🧩 Free indicators', base: '📘 How to read it', ch: '📣 Channel', buy: '⭐ Get Pro' }
   }
 };
 // Сопровождение: [через сколько дней, русский текст, английский текст, кнопка, экран приложения или bot:команда]
@@ -80,6 +80,7 @@ const SEQ = {
 const web = (text, tab) => ({ text, web_app: { url: APP + (tab ? '?tab=' + tab : '') } });
 const kb = {
   menu: L => ({ inline_keyboard: [[web(L.b.app)], [web(L.b.trial, 'pro'), web(L.b.free, 'ind')], [web(L.b.base, 'base'), { text: L.b.ch, url: cfg.channel }]] }),
+  first: L => ({ inline_keyboard: [[web(L.b.app)], [{ text: L.b.mine, url: 'https://t.me/MarshallTradeBot?start=trial' }], [web(L.b.base, 'signal'), { text: L.b.ch, url: cfg.channel }]] }),
   buy: L => ({ inline_keyboard: [[{ text: L.b.buy, url: 'https://t.me/MarshallTradeBot?start=pay' }], [web(L.b.pro, 'pro')]] }),
   pay: L => ({ inline_keyboard: [[web(L.b.pro, 'pro')]] })
 };
@@ -150,7 +151,7 @@ async function fromUser(m) {
   if (act === 'pay') { await card('💳 Хочет оформить Pro', how); return say(m.chat.id, L.pay, { reply_markup: kb.pay(L) }); }
   if (act === 'question' || act === 'paysupport') return say(m.chat.id, L.ask);
   if (act === 'stop') { st[u.id] = { ...me, mute: true }; saveState(); return say(m.chat.id, L.stop); }
-  if (act) return say(m.chat.id, L.hello, { reply_markup: kb.menu(L) });
+  if (act) return say(m.chat.id, L.hello, { reply_markup: kb.first(L) });
   const nick = text ? findNick(text) : null;
   if (nick) {
     await card((me.trial ? '🟡 Прислал ник, пробный уже был' : '🟢 Заявка на доступ') + '\nНик TradingView: <code>' + esc(nick) + '</code>', how);
