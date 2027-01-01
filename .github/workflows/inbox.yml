@@ -7,9 +7,14 @@ on:
     workflows: ["Marshall signals", "Marshall demo 3.2"]
     types: [completed]
   workflow_dispatch:
+    inputs:
+      setup:
+        description: "Обновить меню и описание бота"
+        type: boolean
+        default: false
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: marshall-inbox
@@ -26,5 +31,20 @@ jobs:
           node-version: 20
       - name: Answer messages
         run: node inbox/inbox.js
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      - name: Save access dates
+        if: always()
+        run: |
+          git config user.name "marshall-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          [ -f inbox/access.enc ] && git add inbox/access.enc
+          git diff --cached --quiet && exit 0
+          git commit -qm "access"
+          for i in 1 2 3 4; do git pull -q --rebase && git push -q && exit 0; sleep 3; done
+          exit 1
+      - name: Bot menu
+        if: ${{ inputs.setup }}
+        run: node inbox/setup.js
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
