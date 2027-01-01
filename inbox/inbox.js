@@ -26,8 +26,15 @@ const lang = u => (/^(ru|uk|be|kk)/.test(u.language_code || '') ? 'ru' : 'en');
 
 async function call(method, body) {
   for (let i = 0; i < 3; i++) {
-    const r = await fetch(API + method, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) });
-    const j = await r.json();
+    let j;
+    try {
+      const r = await fetch(API + method, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) });
+      j = await r.json();
+    } catch (e) { // разовый обрыв связи: пробуем ещё
+      if (i === 2) throw e;
+      await new Promise(f => setTimeout(f, 2000 * (i + 1)));
+      continue;
+    }
     if (j.ok) return j.result;
     if (j.error_code === 429) { await new Promise(f => setTimeout(f, (j.parameters.retry_after || 1) * 1000)); continue; }
     throw Object.assign(new Error(method + ': ' + j.error_code), { code: j.error_code });
@@ -78,6 +85,14 @@ async function main() {
   const me = await call('getMe');
   const hook = await call('getWebhookInfo');
   if (hook.url) throw new Error('у бота включён webhook, входящие забирает другой сервис');
+  if (!ADMIN) { // группа ещё не указана: очередь только просматриваем, ничего из неё не забираем
+    const ups = await call('getUpdates', { limit: 100, timeout: 0, allowed_updates: ['message'] });
+    const groups = new Set(ups.map(u => u.message).filter(m => m && m.chat.type !== 'private' && /^\/id(@\w+)?$/.test(m.text || '')).map(m => m.chat.id));
+    // номер шлём только при ручном запуске, чтобы не повторять его каждые 5 минут
+    if (process.env.GITHUB_EVENT_NAME === 'workflow_dispatch') for (const g of groups) await say(g, 'Номер этой группы: ' + g);
+    console.log('группа команды не указана; в очереди: ' + ups.length + ', групп с командой /id: ' + groups.size);
+    return;
+  }
   let offset, done = 0, failed = 0; const count = {};
   for (;;) {
     const ups = await call('getUpdates', { offset, limit: 100, timeout: 0, allowed_updates: ['message'] });
@@ -87,10 +102,9 @@ async function main() {
       try {
         if (m && /^\/id(@\w+)?$/.test(m.text || '') && m.chat.type !== 'private') await say(m.chat.id, 'Номер этой группы: ' + m.chat.id);
         else if (m && m.chat.type === 'private') {
-          if (!ADMIN) { console.log('группа команды не указана, входящие оставлены в очереди'); if (offset) await call('getUpdates', { offset, limit: 1, timeout: 0 }); return; }
           count[m.from.id] = (count[m.from.id] || 0) + 1;
           if (count[m.from.id] <= MAX_PER_USER) await fromUser(m);
-        } else if (m && ADMIN && String(m.chat.id) === ADMIN) await fromTeam(m, me.id);
+        } else if (m && String(m.chat.id) === ADMIN) await fromTeam(m, me.id);
         done++;
       } catch (e) {
         failed++; console.log('ошибка: ' + e.message);
