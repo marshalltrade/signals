@@ -18,14 +18,15 @@ const T = {
     nick: n => 'Принял ник: ' + n + '\nОткроем доступ и напишем сюда. Если ошибся в нике, пришли правильный.',
     question: 'Сообщение получил, передал команде. Ответ придёт в этот чат.',
     ask: 'Напиши свой вопрос одним сообщением, ответ придёт сюда.',
-    pay: 'Marshall Pro: все закрытые индикаторы, любая монета и таймфрейм, помощь с настройкой.\n\nЕсть два срока: месяц и год, за год выходит дешевле. Напиши, какой нужен, и пришли ник на TradingView.\n\nЛично тебе напишут только с аккаунта ' + cfg.support + '. Если пишет кто-то другой от имени Marshall, это мошенник.',
+    pay: 'Marshall Pro: все закрытые индикаторы, любая монета и таймфрейм, помощь с настройкой.\n\nМесяц стоит $150, за год выходит дешевле. Напиши, какой нужен, и пришли ник на TradingView.\n\nЛично тебе напишут только с аккаунта ' + cfg.support + '. Если пишет кто-то другой от имени Marshall, это мошенник.',
     open: (d, n) => 'Доступ к Marshall Signal открыт' + (n ? ' для ' + n : '') + ', до ' + d + '.\n\nГде найти: TradingView, график, «Индикаторы», раздел «По приглашению» (Invite-only). Если его не видно, обнови страницу.\n\nНачни с 15м или 1ч. Не получается? Напиши сюда.',
     paid: d => 'Оплата получена, спасибо! Pro активен до ' + d + '.\n\nИндикаторы лежат в TradingView: «Индикаторы», раздел «По приглашению» (Invite-only). За 3 дня до конца срока напомню.',
-    soonT: d => 'Пробный доступ к Marshall Signal закончится ' + d + '.\n\nЕсли индикатор пригодился, оформи Pro, тогда он не пропадёт с графика. Если что-то не понравилось, напиши, нам это важно.',
+    soonT: d => 'Пробный доступ к Marshall Signal закончится ' + d + '.\n\nЕсли он прижился на твоём графике, оформи Pro: Marshall Signal останется, и к нему добавятся ещё четыре. Блоки с объёмом, лимитки со стопом до 3%, карта структуры и возврат к большому объёму.\n\nАвтосписания нет. Ничего не сделаешь, доступ просто закроется.',
     endT: 'Пробный период закончился, доступ к Marshall Signal закрываем.\n\nПродолжить можно с Pro. Приложение и бесплатные индикаторы остаются у тебя.',
     soonP: d => 'Pro активен до ' + d + '. Продли заранее, чтобы индикаторы не пропали с графика.',
     endP: 'Срок Pro закончился. Продлить можно в любой момент, индикаторы вернутся на тот же ник.',
-    stop: 'Понял, напоминаний больше не будет. Писать сюда можно как обычно.',
+    stop: 'Понял, больше не присылаю. Писать сюда можно как обычно.',
+    wa: 'Готово. Завтра пришлю первое: как читать сетап за минуту.\n\nВсего будет 4 коротких сообщения за 12 дней. Не понравится, напиши /stop.',
     b: { app: '📈 График и сетапы', trial: '🎁 7 дней бесплатно', pro: '⭐ Что входит в Pro', free: '🧩 Бесплатные индикаторы', base: '📘 Как читать график', ch: '📣 Канал', buy: '⭐ Оформить Pro' }
   },
   en: {
@@ -35,17 +36,46 @@ const T = {
     nick: n => 'Got your username: ' + n + '\nWe will open access and write here. If you made a typo, send the right one.',
     question: 'Got your message and passed it to the team. The answer will come to this chat.',
     ask: 'Type your question in one message, the answer will come here.',
-    pay: 'Marshall Pro: all closed indicators, any coin and timeframe, help with setup.\n\nThere are two terms: a month and a year, a year costs less. Tell us which one you need and send your TradingView username.\n\nOnly ' + cfg.support + ' will message you personally. Anyone else writing on behalf of Marshall is a scammer.',
+    pay: 'Marshall Pro: all closed indicators, any coin and timeframe, help with setup.\n\nA month is $150, a year costs less. Tell us which one you need and send your TradingView username.\n\nOnly ' + cfg.support + ' will message you personally. Anyone else writing on behalf of Marshall is a scammer.',
     open: (d, n) => 'Access to Marshall Signal is open' + (n ? ' for ' + n : '') + ', until ' + d + '.\n\nWhere to find it: TradingView chart, Indicators, Invite-only scripts. If it is not there, refresh the page.\n\nStart with 15m or 1h. Any trouble? Write here.',
     paid: d => 'Payment received, thank you! Pro is active until ' + d + '.\n\nFind the indicators in TradingView: Indicators, Invite-only scripts. I will remind you 3 days before the end.',
-    soonT: d => 'Your Marshall Signal trial ends on ' + d + '.\n\nIf the indicator was useful, get Pro and it stays on your chart. If something was wrong, tell us, it matters.',
+    soonT: d => 'Your Marshall Signal trial ends on ' + d + '.\n\nIf it earned a place on your chart, get Pro: Marshall Signal stays and four more come with it. Volume blocks, limit entries with a stop up to 3%, a structure map and returns to big volume.\n\nNo auto-charge. Do nothing and access simply closes.',
     endT: 'The trial is over and access to Marshall Signal is being closed.\n\nYou can go on with Pro. The app and the free indicators stay with you.',
     soonP: d => 'Pro is active until ' + d + '. Renew in advance so the indicators stay on your chart.',
     endP: 'Your Pro has ended. You can renew any time, the indicators come back to the same username.',
-    stop: 'Got it, no more reminders. You can still write here as usual.',
+    stop: 'Got it, I will not send more. You can still write here as usual.',
+    wa: 'Done. Tomorrow I will send the first one: how to read a setup in a minute.\n\nFour short messages over 12 days. Not for you? Send /stop.',
     b: { app: '📈 Live chart', trial: '🎁 7 days free', pro: '⭐ What is in Pro', free: '🧩 Free indicators', base: '📘 How to read it', ch: '📣 Channel', buy: '⭐ Get Pro' }
   }
 };
+// Сопровождение: [через сколько дней, русский текст, английский текст, кнопка, экран приложения или bot:команда]
+// lead: нажал «Старт», но ник не прислал. trial: идёт или закончился пробный. pay: хотел Pro, но не оплатил. paid: купил.
+const SEQ = {
+  lead: [
+    [1, 'Как прочитать сетап за минуту.\n\nЖёлтая линия: вход. Красная: место, где идея сломалась. Две зелёные: где забирать прибыль.\n\nНа первой зелёной закрываешь часть и ставишь стоп на вход. Дальше сделка идёт без риска по цене входа.\n\nПосмотри, что стоит на BTC прямо сейчас.', 'How to read a setup in a minute.\n\nYellow line: entry. Red: where the idea is broken. Two green lines: where to take profit.\n\nAt the first green line you close a part and move the stop to entry.\n\nSee what is on BTC right now.', ['Открыть рынок сегодня', 'Open the market today'], ''],
+    [3, 'Почему депозит тает даже при хороших входах? Чаще всего виноват объём: вошёл на глаз, поймал три стопа, и минус треть.\n\nВ приложении есть калькулятор. Ставишь депозит и риск 1%, вход и стоп он подтянет из сетапа сам. Десять секунд, и знаешь, сколько брать.', 'Why does a deposit melt even with good entries? Usually it is position size.\n\nThe app has a calculator. Enter your deposit and 1% risk, it takes entry and stop from the setup. Ten seconds and you know your size.', ['Посчитать объём', 'Count my size'], 'risk'],
+    [6, 'В приложении Marshall Signal стоит на пяти монетах. На твоём TradingView он встанет на любую, и оповещение о новом сигнале придёт сразу, не надо сидеть у графика.\n\nПроверить можно 7 дней бесплатно, карта не нужна. Пришли сюда свой ник TradingView, остальное сделаем мы.', 'In the app Marshall Signal covers five coins. On your own TradingView it works on any coin, with your own alerts, so you do not have to sit at the chart.\n\nTry it for 7 days free, no card. Send your TradingView username here and we do the rest.', ['Как он работает', 'How it works'], 'signal'],
+    [12, 'Последнее сообщение, дальше не отвлекаю.\n\n7 дней Marshall Signal за тобой, срока у предложения нет. Когда появится время спокойно посмотреть его на своём графике, пришли ник TradingView.\n\nПриложение и бесплатные индикаторы остаются у тебя.', 'The last message, I will not bother you after this.\n\nYour 7 days of Marshall Signal do not expire. When you have time to try it on your chart, send your TradingView username.\n\nThe app and the free indicators stay with you.', ['Открыть приложение', 'Open the app'], '']
+  ],
+  trial: [
+    [1, 'День второй. Поставил Marshall Signal на график?\n\nСделай одну вещь: поставь оповещение, тогда сигнал сам тебя найдёт. В TradingView нажми на часы «Оповещения», создай новое, в условии выбери Marshall Signal и «Любой вызов функции alert()».\n\nНе получается? Напиши сюда, поможем.', 'Day two. Is Marshall Signal on your chart?\n\nDo one thing: set an alert and the signal will find you. In TradingView open Alerts, create one, choose Marshall Signal and "Any alert() function call".\n\nStuck? Write here, we will help.', ['Как читать сигнал', 'How to read it'], 'signal'],
+    [2, 'Сегодня про тейки. Самая дорогая ошибка: держать всю позицию до конца и смотреть, как плюс превращается в ноль.\n\nЦена дошла до TP1: закрой часть, стоп перенеси на вход. Остаток пусть идёт к TP2. Тренд сменился раньше: выходи, не спорь с графиком.', 'Today about targets. The most expensive mistake is holding the whole position and watching profit turn into zero.\n\nPrice reached TP1: close a part, move the stop to entry. Let the rest go to TP2. Trend changed earlier: get out.', ['Открыть график', 'Open the chart'], 'chart'],
+    [3, 'Один фильтр, который убирает много лишних входов: старший таймфрейм.\n\nПеред сделкой открой 4ч. Сигнал на 15м или 1ч смотрит туда же, куда 4ч? Тогда он спокойнее. Против? Бери меньше или пропусти.\n\nИ не торгуй боковик: там сигналы меняются один за другим.', 'One filter that removes many bad entries: the higher timeframe.\n\nBefore a trade open 4h. If the signal on 15m or 1h points the same way, it is calmer. Against it? Take less or skip.\n\nAnd do not trade a flat market.', ['Куда смотрит 4ч', 'Where 4h points'], ''],
+    [4, 'Середина пробного периода. Как тебе Marshall Signal?\n\nНапиши одним сообщением, что торгуешь и на каком таймфрейме. Посмотрим, как настроить его под тебя. Отвечает живой человек.', 'Halfway through the trial. How is Marshall Signal doing?\n\nTell us in one message what you trade and on which timeframe. We will see how to set it up for you. A real person answers.', null, ''],
+    [10, 'Три дня без Marshall Signal. Если на графике его не хватает, доступ вернётся на тот же ник, как только оформишь Pro.\n\nА если не подошёл, напиши почему. Одной строки достаточно.', 'Three days without Marshall Signal. If you miss it on the chart, access comes back to the same username.\n\nIf it was not for you, tell us why. One line is enough.', ['Оформить Pro', 'Get Pro'], 'bot:pay'],
+    [21, 'Последнее сообщение от меня. Место под твоим ником свободно, вернуться можно в любой момент.\n\nПриложение работает как раньше: рынок, график и калькулятор открыты.', 'The last message from me. You can come back any time with the same username.\n\nThe app works as before: market, chart and calculator are open.', ['Сравнить доступ', 'Compare plans'], 'pro']
+  ],
+  pay: [
+    [1, 'Вчера ты смотрел Marshall Pro. Остались вопросы по оплате, сроку или индикаторам? Спроси прямо здесь, ответит живой человек.\n\nЕсли ещё выбираешь, вот все пять с примерами.', 'Yesterday you looked at Marshall Pro. Any questions about payment, terms or the indicators? Ask right here, a real person answers.\n\nStill choosing? Here are all five with examples.', ['Посмотреть все пять', 'See all five'], 'ind'],
+    [4, 'Сомневаться перед покупкой нормально. Если ещё не пробовал Marshall Signal, начни с 7 бесплатных дней: пришли ник TradingView, и сам увидишь, твоё это или нет.\n\nПро Pro больше не напоминаю.', 'It is fine to hesitate. If you have not tried Marshall Signal yet, start with 7 free days: send your TradingView username and see for yourself.\n\nI will not remind you about Pro again.', ['Сравнить доступ', 'Compare plans'], 'pro']
+  ],
+  paid: [
+    [1, 'У тебя все пять индикаторов. Не ставь их на график сразу, начни с пары.\n\nStructure SMC показывает, куда идёт рынок. Marshall Signal даёт вход в эту сторону. Привыкнешь, добавь Marshall Pro: он покажет, есть ли за входом объём.', 'You have all five indicators. Do not put them all on the chart, start with two.\n\nStructure SMC shows where the market goes. Marshall Signal gives an entry that way. Then add Marshall Pro to see if there is volume behind it.', ['Что делает каждый', 'What each one does'], 'ind'],
+    [4, 'Чтобы не сидеть у графика, поставь оповещения на свои монеты. TradingView, часы «Оповещения», условие: индикатор Marshall, «Любой вызов функции alert()».\n\nЗа входом заранее следит Clean Limit: он показывает, куда поставить лимитку.', 'To avoid sitting at the chart, set alerts on your coins. TradingView, Alerts, condition: a Marshall indicator, "Any alert() function call".\n\nClean Limit shows where to place a limit order in advance.', ['Как работает Clean Limit', 'How Clean Limit works'], 'limit'],
+    [10, 'Десять дней с Marshall Pro. Всё ли понятно, что мешает, чего не хватает? Напиши сюда: что-то подскажем сразу, что-то доделаем в новых версиях.', 'Ten days with Marshall Pro. Is everything clear, is anything missing? Write here: some things we can answer right away, others go into new versions.', null, '']
+  ]
+};
+
 // Кнопки открывают нужный экран приложения сразу, боту для этого просыпаться не надо
 const web = (text, tab) => ({ text, web_app: { url: APP + (tab ? '?tab=' + tab : '') } });
 const kb = {
@@ -113,6 +143,9 @@ async function fromUser(m) {
   const who = '<a href="tg://user?id=' + u.id + '">' + esc([u.first_name, u.last_name].filter(Boolean).join(' ') || 'без имени') + '</a>' + (u.username ? ' (@' + esc(u.username) + ')' : '');
   const card = (head, body) => say(ADMIN, head + '\nОт: ' + who + ', язык ' + esc(u.language_code || '?') + (me.nick ? '\nНик раньше: <code>' + esc(me.nick) + '</code>' : '') + (body || '') + '\nid:' + u.id, { parse_mode: 'HTML' });
   const how = '\n\nОтветь на это сообщение, и ответ уйдёт человеку.\nОткрыл пробный: ответь «открыл». Получил оплату: ответь «оплатил 1» (число месяцев).';
+  if (m.write_access_allowed) { st[u.id] = { ...me, l, lead: me.lead || Date.now(), mute: false }; saveState(); return say(m.chat.id, L.wa, { reply_markup: kb.menu(L) }); }
+  if (act && act !== 'stop' && !me.lead) { me.lead = Date.now(); me.l = l; st[u.id] = me; saveState(); }
+  if (act === 'pay' && !(me.paid > Date.now())) { st[u.id] = { ...me, payAt: Date.now(), sq: { ...me.sq, pay: 0 } }; saveState(); }
   if (act === 'trial') return me.trial ? say(m.chat.id, L.had, { reply_markup: kb.buy(L) }) : say(m.chat.id, L.trial);
   if (act === 'pay') { await card('💳 Хочет оформить Pro', how); return say(m.chat.id, L.pay, { reply_markup: kb.pay(L) }); }
   if (act === 'question' || act === 'paysupport') return say(m.chat.id, L.ask);
@@ -121,7 +154,7 @@ async function fromUser(m) {
   const nick = text ? findNick(text) : null;
   if (nick) {
     await card((me.trial ? '🟡 Прислал ник, пробный уже был' : '🟢 Заявка на доступ') + '\nНик TradingView: <code>' + esc(nick) + '</code>', how);
-    st[u.id] = { ...me, nick, l }; saveState();
+    st[u.id] = { ...me, nick, l, nickAt: Date.now(), wait: !me.trial }; saveState();
     const active = me.paid > Date.now() || me.trial > Date.now();
     return me.trial && !active ? say(m.chat.id, L.had, { reply_markup: kb.buy(L) }) : say(m.chat.id, L.nick(nick));
   }
@@ -146,7 +179,7 @@ async function fromTeam(m, botId) {
     else { const d = new Date(Math.max(now, me.paid || 0)); d.setUTCMonth(d.getUTCMonth() + n); end = d.getTime(); }
     try { await say(Number(uid), trial ? L.open(date(end, l), nick) : L.paid(date(end, l)), trial ? {} : { reply_markup: kb.menu(L) }); }
     catch (e) { if (!e.code || e.code >= 500) throw e; return say(ADMIN, 'Не отправилось: человек, скорее всего, заблокировал бота.', { reply_to_message_id: m.message_id }); }
-    st[uid] = { ...me, nick, l, [trial ? 'trial' : 'paid']: end, step: 0 }; saveState();
+    st[uid] = { ...me, nick, l, [trial ? 'trial' : 'paid']: end, [trial ? 'trialAt' : 'paidAt']: now, step: 0, wait: false, lastN: now, sq: { ...me.sq, ...(trial ? { trial: 0 } : me.paid > now ? {} : { paid: 0 }) } }; saveState();
     return say(ADMIN, 'Записал: ' + (trial ? 'пробный' : 'Pro') + ' до ' + date(end, 'ru') + '. Человеку написал, в срок напомню.', { reply_to_message_id: m.message_id });
   }
   if (WALLET.test((m.text || '') + ' ' + (m.caption || ''))) return say(ADMIN, 'Не отправил: в сообщении адрес кошелька. Боту такое пересылать нельзя, Telegram может его ограничить. Напиши человеку лично: нажми на его имя в карточке.', { reply_to_message_id: m.message_id });
@@ -168,8 +201,36 @@ async function remind() {
     if (step === 2) await say(ADMIN, '🔴 ' + (pro ? 'Pro закончился' : 'Пробный закончился') + '\nНик TradingView: ' + (p.nick || 'не указан') + '\nЗакрой доступ в TradingView, если человек не продлил.\nid:' + uid);
     if (!p.mute) try { await say(Number(uid), step === 1 ? (pro ? L.soonP : L.soonT)(date(end, p.l || 'ru')) : pro ? L.endP : L.endT, { reply_markup: kb.buy(L) }); }
     catch (e) { if (!e.code || e.code >= 500) throw e; }
-    p.step = step; saveState();
+    p.step = step; p.lastN = now; saveState();
   }
+}
+
+// Какая цепочка сейчас ведёт человека и от какого дня её считать
+function track(p, now) {
+  if (p.paid) return p.paid > now && p.paidAt ? ['paid', p.paidAt] : null;
+  if (p.payAt && (p.sq || {}).pay < SEQ.pay.length) return ['pay', p.payAt];
+  if (p.trial) return p.trialAt ? ['trial', p.trialAt] : null;
+  return p.lead && !p.nick && !p.payAt ? ['lead', p.lead] : null;
+}
+async function nurture(now = Date.now()) {
+  const h = new Date(now).getUTCHours(); let sent = 0;
+  for (const [uid, p] of Object.entries(st)) {
+    // ник ждёт доступа больше 6 часов: напоминаем команде один раз
+    if (p.wait && now - p.nickAt > 6 * 36e5) { await say(ADMIN, '🟠 Ник ждёт доступа больше 6 часов: ' + p.nick + '\nОткрой в TradingView и ответь на это сообщение «открыл».\nязык ' + (p.l || 'ru') + '\nid:' + uid); p.wait = false; saveState(); }
+    if (p.mute || h < 7 || h >= 18 || now - (p.lastN || 0) < 20 * 36e5) continue; // 10:00-21:00 по Москве, не чаще раза в сутки
+    const t = track(p, now); if (!t) continue;
+    // пробный могли открыть не на 7 дней
+    const q = SEQ[t[0]], days = t[0] !== 'trial' ? (now - t[1]) / DAY : now < p.trial ? Math.min(7, (now - t[1]) / DAY) : 7 + (now - p.trial) / DAY;
+    let i = (p.sq || {})[t[0]] || 0;
+    while (i < q.length - 1 && days >= q[i + 1][0]) i++; // опоздавшие не досылаем пачкой
+    if (i >= q.length || days < q[i][0]) continue;
+    const [, ru, en, btn, where] = q[i], e = p.l === 'en' ? 1 : 0;
+    const b = btn && (where.startsWith('bot:') ? { text: btn[e], url: 'https://t.me/MarshallTradeBot?start=' + where.slice(4) } : web(btn[e], where));
+    try { await say(Number(uid), (e ? en : ru) + (t[0] === 'paid' ? '' : e ? '\n\nStop messages: /stop' : '\n\nНе присылать: /stop'), b ? { reply_markup: { inline_keyboard: [[b]] } } : {}); sent++; }
+    catch (x) { if (!x.code || x.code >= 500) throw x; if (x.code === 403) p.mute = true; }
+    p.sq = { ...p.sq, [t[0]]: i + 1 }; p.lastN = now; saveState();
+  }
+  return sent;
 }
 
 async function main() {
@@ -211,7 +272,8 @@ async function main() {
     }
   }
   await remind();
-  console.log('обработано: ' + done + ', ошибок: ' + failed);
+  const sent = await nurture();
+  console.log('обработано: ' + done + ', ошибок: ' + failed + ', подсказок отправлено: ' + sent);
 }
 if (require.main === module) main().catch(e => { console.error(e.message); process.exit(1); });
-module.exports = { findNick };
+module.exports = { findNick, SEQ, nurture, track, _set: (s, a) => { st = s; ADMIN = a; } };
