@@ -29,6 +29,32 @@ const SEQ = {
     [10, 'Десять дней с Marshall Pro. Всё ли понятно, что мешает, чего не хватает? Напиши сюда: что-то подскажем сразу, что-то доделаем в новых версиях.', 'Ten days with Marshall Pro. Is everything clear, is anything missing? Write here: some things we can answer right away, others go into new versions.', null, '']
   ]
 };
+// Те же касания по-арабски: порядок и дни берутся из SEQ
+const SEQ_AR = {
+  lead: [
+    ['كيف تقرأ الصفقة في دقيقة.\n\nالخط الأصفر: الدخول. الأحمر: حيث تفشل الفكرة. الخطان الأخضران: أين تأخذ الربح.\n\nعند أول خط أخضر تغلق جزءًا وتنقل الوقف إلى سعر الدخول.\n\nشاهد ما يحدث في السوق الآن.', 'افتح السوق اليوم'],
+    ['لماذا ينقص الرصيد حتى مع نقاط دخول جيدة؟ غالبًا السبب هو حجم الصفقة.\n\nفي التطبيق حاسبة. أدخل رصيدك ومخاطرة 1%، وستأخذ الدخول والوقف من الصفقة. عشر ثوانٍ وتعرف الحجم المناسب.', 'احسب الحجم'],
+    ['في التطبيق يعمل Marshall Signal على خمس عملات رقمية. على حسابك في TradingView يمكنك وضعه على أي رسم بياني مع تنبيهاتك الخاصة، فلا تحتاج إلى الجلوس أمام الشاشة.\n\nجرّبه 7 أيام مجانًا وبدون بطاقة. أرسل هنا اسم المستخدم في TradingView ونكمل الباقي.', 'كيف يعمل'],
+    ['هذه آخر رسالة، ولن أزعجك بعدها.\n\nأيامك السبعة مع Marshall Signal محفوظة ولا تنتهي صلاحية العرض. عندما يتوفر لديك الوقت، أرسل اسم المستخدم في TradingView.\n\nالتطبيق والمؤشرات المجانية تبقى لك.', 'افتح التطبيق']
+  ],
+  trial: [
+    ['اليوم الثاني. هل وضعت Marshall Signal على الرسم البياني؟\n\nافعل شيئًا واحدًا: أنشئ تنبيهًا وستصلك الإشارة وحدها. في TradingView افتح Alerts وأنشئ تنبيهًا، واختر Marshall Signal ثم "Any alert() function call".\n\nلم ينجح الأمر؟ اكتب هنا وسنساعدك.', 'كيف تقرأ الإشارة'],
+    ['اليوم عن الأهداف. أغلى خطأ هو الاحتفاظ بالصفقة كاملة ومشاهدة الربح يتحول إلى صفر.\n\nوصل السعر إلى TP1: أغلق جزءًا وانقل الوقف إلى سعر الدخول. اترك الباقي يتجه نحو TP2. تغيّر الاتجاه قبل ذلك؟ اخرج.', 'افتح الرسم'],
+    ['فلتر واحد يزيل كثيرًا من الصفقات الضعيفة: الإطار الزمني الأكبر.\n\nقبل الصفقة افتح 4h. إذا كانت إشارة 15m أو 1h في الاتجاه نفسه فهي أكثر هدوءًا. عكسه؟ خذ حجمًا أصغر أو تجاوزها.\n\nولا تتداول في السوق العرضي.', 'اتجاه 4h'],
+    ['وصلنا إلى منتصف الفترة التجريبية. كيف وجدت Marshall Signal؟\n\nاكتب في رسالة واحدة ماذا تتداول وعلى أي إطار زمني، وسنرى كيف نضبطه لك. يرد عليك شخص حقيقي.', ''],
+    ['ثلاثة أيام بدون Marshall Signal. إذا كنت تفتقده على الرسم، يعود الوصول إلى اسم المستخدم نفسه بعد الاشتراك في Pro.\n\nوإذا لم يناسبك، أخبرنا لماذا. سطر واحد يكفي.', 'اشترك في Pro'],
+    ['هذه آخر رسالة مني. يمكنك العودة في أي وقت باسم المستخدم نفسه.\n\nالتطبيق يعمل كما كان: السوق والرسم والحاسبة متاحة لك.', 'قارن الخطط']
+  ],
+  pay: [
+    ['اطّلعت على Marshall Pro. هل لديك أسئلة عن الدفع أو المدة أو المؤشرات؟ اسأل هنا مباشرة، يرد عليك شخص حقيقي.\n\nما زلت تختار؟ هذه المؤشرات الخمسة مع أمثلة.', 'شاهد المؤشرات الخمسة'],
+    ['التردد قبل الشراء طبيعي. إذا لم تجرّب Marshall Signal بعد، ابدأ بـ 7 أيام مجانية: أرسل اسم المستخدم في TradingView وتأكد بنفسك.\n\nلن أذكّرك بـ Pro مرة أخرى.', 'قارن الخطط']
+  ],
+  paid: [
+    ['لديك الآن المؤشرات الخمسة. لا تضعها كلها على الرسم دفعة واحدة، ابدأ باثنين.\n\nStructure SMC يوضح اتجاه السوق، وMarshall Signal يعطي الدخول في هذا الاتجاه. ثم أضف Marshall Pro لترى هل يوجد حجم خلف الدخول.', 'ماذا يفعل كل مؤشر'],
+    ['حتى لا تجلس أمام الرسم، أنشئ تنبيهات لرموزك. TradingView ثم Alerts، والشرط: مؤشر Marshall و"Any alert() function call".\n\nأما Clean Limit فيوضح أين تضع الأمر المعلّق مسبقًا.', 'كيف يعمل Clean Limit'],
+    ['عشرة أيام مع Marshall Pro. هل كل شيء واضح؟ هل ينقصك شيء؟ اكتب هنا: بعض الأمور نجيب عنها فورًا، وبعضها يدخل في الإصدارات القادمة.', '']
+  ]
+};
 const T = {
   ru: {
     hello: n => (n ? n + ', привет!' : 'Привет!') + ' Это Marshall Trade.\n\nПомогаем видеть сделку до входа: куда смотрит рынок, где вход, стоп и тейки.\n\nЧтобы не грузить лишним, один вопрос: как ты сейчас торгуешь?',
@@ -57,7 +83,7 @@ const T = {
     human: 'Передал твоё сообщение живому человеку, ответ придёт сюда.\n\nПока ждёшь, можно посмотреть рынок или примеры.',
     nudge: { pick: 'Остановились на выборе срока. Если сомневаешься, начни с месяца: продлить или перейти на год можно в любой момент.\n\nЧто-то смущает? Спроси, отвечу.', nick: 'Остался один шаг: пришли ник TradingView, и передам заявку.\n\nНик видно в TradingView, если нажать на свой профиль.', net: 'Почти всё. Выбери, в какой сети удобно платить, и тебе пришлют кошелёк.', wait: 'Как с оплатой, всё понятно? Если не можешь разобраться с сетью или переводом, напиши сюда, поможем.\n\nУже перевёл? Нажми кнопку.', trial: 'Marshall Signal ждёт тебя, не хватает только ника TradingView. Пришли его одним сообщением, и откроем 7 дней бесплатно.' },
     t: { m: 'месяц, ' + MONTH, y: 'год, ' + YEAR },
-    b: { new: 'Только начинаю', self: 'Торгую сам', tool: 'Уже есть свои индикаторы', app: '📈 Открыть рынок', trial: '🎁 7 дней бесплатно', pro: '⭐ Сравнить доступ', ind: '🧩 Пять индикаторов', read: '📘 Как читать сигнал', ch: '📣 Канал', buy: '⭐ Оформить Pro', m: 'Месяц, ' + MONTH, y: 'Год, ' + YEAR, first: 'Сначала 7 дней бесплатно', other: 'Другая', sent: '✅ Я перевёл', q: 'Задать вопрос', lang: '🌐 English' },
+    b: { new: 'Только начинаю', self: 'Торгую сам', tool: 'Уже есть свои индикаторы', app: '📈 Открыть рынок', trial: '🎁 7 дней бесплатно', pro: '⭐ Сравнить доступ', ind: '🧩 Пять индикаторов', read: '📘 Как читать сигнал', ch: '📣 Канал', buy: '⭐ Оформить Pro', m: 'Месяц, ' + MONTH, y: 'Год, ' + YEAR, first: 'Сначала 7 дней бесплатно', other: 'Другая', sent: '✅ Я перевёл', q: 'Задать вопрос', lang: '🌐 English / العربية' },
     langSet: 'Готово, дальше пишу по-русски. Приложение тоже откроется на русском.'
   },
   en: {
@@ -87,15 +113,45 @@ const T = {
     human: 'Passed your message to a real person, the answer will come here.',
     nudge: { pick: 'We stopped at choosing a term. Not sure? Start with a month, you can renew or switch to a year any time.\n\nAny doubts? Ask me.', nick: 'One step left: send your TradingView username and I will pass your request on.', net: 'Almost done. Choose the network for payment and you will get a wallet.', wait: 'Is everything clear with the payment? If the network or transfer is confusing, write here.\n\nAlready paid? Tap the button.', trial: 'Marshall Signal is waiting, only your TradingView username is missing. Send it and we open 7 days free.' },
     t: { m: 'a month, ' + MONTH, y: 'a year, ' + YEAR },
-    b: { new: 'Just starting', self: 'I trade myself', tool: 'I have my own indicators', app: '📈 Open the market', trial: '🎁 7 days free', pro: '⭐ Compare plans', ind: '🧩 Five indicators', read: '📘 How to read a signal', ch: '📣 Channel', buy: '⭐ Get Pro', m: 'Month, ' + MONTH, y: 'Year, ' + YEAR, first: 'First 7 days free', other: 'Other', sent: '✅ I have paid', q: 'Ask a question', lang: '🌐 Русский' },
+    b: { new: 'Just starting', self: 'I trade myself', tool: 'I have my own indicators', app: '📈 Open the market', trial: '🎁 7 days free', pro: '⭐ Compare plans', ind: '🧩 Five indicators', read: '📘 How to read a signal', ch: '📣 Channel', buy: '⭐ Get Pro', m: 'Month, ' + MONTH, y: 'Year, ' + YEAR, first: 'First 7 days free', other: 'Other', sent: '✅ I have paid', q: 'Ask a question', lang: '🌐 العربية / Русский' },
     langSet: 'Done, I will write in English from now on. The app opens in English too.'
+  },
+  ar: {
+    hello: n => (n ? 'مرحبًا ' + n + '!' : 'مرحبًا!') + ' هنا Marshall Trade.\n\nنساعدك على رؤية الصفقة قبل الدخول: إلى أين يتجه السوق، وأين الدخول والوقف والأهداف.\n\nسؤال واحد سريع: كيف تتداول الآن؟',
+    hi: { new: 'لنبدأ بالبسيط. افتح السوق: ترى فيه الذهب وBTC وETH، الاتجاه وأقرب المستويات. وعلى العملات الرقمية ترى أيضًا الصفقة الحالية.\n\nالخط الأصفر: الدخول. الأحمر: الوقف. الأخضر: أين تأخذ الربح.\n\nتريد الشيء نفسه على رسمك؟ مجانًا لمدة 7 أيام.',
+      self: 'أسرع طريقة هي أن تختبره على رسمك. Marshall Signal يعمل على حسابك في TradingView: أي رمز وأي إطار زمني مع تنبيهاتك الخاصة.\n\n7 أيام مجانًا وبدون بطاقة. قارنه بنقاط دخولك ثم قرّر.',
+      tool: 'جيد، لديك ما تقارن به. Marshall لا يستبدل نظامك، بل يوضح بجانبه الدخول والوقف وحجم المناطق والهيكل.\n\nشاهد المؤشرات الخمسة، أو ضع Marshall Signal على رسمك لمدة 7 أيام.' },
+    trial: 'ممتاز. أرسل اسم المستخدم في TradingView في رسالة واحدة، مثال: Trader_123\n\nتجده في ملفك الشخصي داخل TradingView. الحساب المجاني يكفي.',
+    had: 'حصلت سابقًا على الأيام السبعة المجانية، وهي تُمنح مرة واحدة.\n\nإذا لم تتمكن من تجربته جيدًا، أخبرني هنا. ولإبقاء Marshall Signal على رسمك يوجد Pro.',
+    nick: n => 'تم حفظ اسم المستخدم: ' + n + '\n\nسنفتح لك Marshall Signal ونكتب لك هنا. يقوم بذلك شخص حقيقي، لذلك قد يستغرق بعض الوقت.\n\nلا تدفع شيئًا الآن. أعجبك بعد 7 أيام؟ Pro يشمل المؤشرات الخمسة: ' + MONTH + ' في الشهر أو ' + YEAR + ' في السنة. لم يناسبك؟ يُغلق الوصول فقط.\n\nفي هذه الأثناء، شاهد كيف تقرأ الإشارة.',
+    fix: 'أخطأت في الاسم؟ أرسل الاسم الصحيح فقط.',
+    pay: 'Marshall Pro: المؤشرات الخمسة المغلقة، أي رمز وأي إطار زمني، مع المساعدة في الضبط والإصدارات الجديدة.\n\nالشهر: ' + MONTH + '\nالسنة: ' + YEAR + '، أي $82.5 في الشهر بدلًا من $150\n\nلا يوجد خصم تلقائي. أي مدة تختار؟',
+    askNick: t => 'حسنًا، ' + t + '.\n\nلأي اسم مستخدم في TradingView نفتح الوصول؟ أرسله في رسالة واحدة.',
+    sure: (t, n) => 'حسنًا، ' + t + '. نفتحه لاسم المستخدم ' + n + '؟ إذا كان غيره فأرسله.\n\nآخر سؤال: أي شبكة تناسبك للدفع؟',
+    net: n => 'تم حفظ اسم المستخدم: ' + n + '\n\nآخر سؤال: أي شبكة تناسبك للدفع؟',
+    done: (t, n, w) => 'تم حفظ كل شيء.\n\nMarshall Pro: ' + t + '\nاسم المستخدم في TradingView: ' + n + '\nالدفع: ' + w + '\n\nسيراسلك الآن الحساب ' + SUPPORT + ' ويرسل لك المحفظة الخاصة بهذه الشبكة. لا تدفع لأي شخص آخر باسم Marshall.\n\nبعد التحويل اضغط الزر أدناه.',
+    paidClaim: 'شكرًا لك! نتحقق من وصول المبلغ. عندما نراه نفتح الوصول وأكتب لك فورًا.\n\nلتسريع الأمر أرسل هنا صورة التحويل. لا ترسل لأحد مفاتيح المحفظة أو كلمات المرور، نحن لا نطلبها.',
+    open: (d, n) => 'تم! Marshall Signal مفتوح' + (n ? ' لاسم المستخدم ' + n : '') + ' حتى ' + d + '.\n\n1. افتح الرسم البياني في TradingView\n2. اختر Indicators ثم Invite-only scripts\n3. اضغط Marshall Signal\n\nلا تراه؟ حدّث الصفحة. ابدأ بـ 15m أو 1h.',
+    paid: d => 'وصل المبلغ، شكرًا لك! Marshall Pro فعّال حتى ' + d + '.\n\nالمؤشرات الخمسة موجودة في TradingView: اختر Indicators ثم Invite-only scripts.',
+    soonT: d => 'تنتهي تجربتك لـ Marshall Signal في ' + d + '.\n\nتريد الاحتفاظ به؟ Pro يضيف أربعة مؤشرات أخرى. ' + MONTH + ' في الشهر أو ' + YEAR + ' في السنة.\n\nلا يوجد خصم تلقائي. إذا لم تفعل شيئًا يُغلق الوصول فقط.',
+    endT: 'انتهت الأيام السبعة المجانية، ونغلق الوصول إلى Marshall Signal.\n\nتريد الاحتفاظ به؟ اشترك في Pro وسنفتحه لاسم المستخدم نفسه. التطبيق والمؤشرات المجانية تبقى لك.',
+    soonP: d => 'Marshall Pro فعّال حتى ' + d + '. جدّد مسبقًا حتى تبقى المؤشرات على رسمك.',
+    endP: 'انتهت مدة Marshall Pro. يمكنك التجديد في أي وقت باسم المستخدم نفسه.',
+    stop: 'حسنًا، لن أراسلك بعد الآن من تلقاء نفسي. يمكنك الكتابة هنا في أي وقت.',
+    wa: 'تم. غدًا أرسل لك الرسالة الأولى: كيف تقرأ الصفقة في دقيقة.\n\nأربع رسائل قصيرة خلال 12 يومًا. لا تريدها؟ أرسل /stop.',
+    ask: 'تفضل بسؤالك. عن السعر والدفع والتركيب أجيب فورًا، والباقي أنقله إلى شخص حقيقي.',
+    human: 'نقلت رسالتك إلى شخص حقيقي، وسيصلك الرد هنا.',
+    nudge: { pick: 'توقفنا عند اختيار المدة. لست متأكدًا؟ ابدأ بشهر، ويمكنك التجديد أو الانتقال إلى السنة في أي وقت.\n\nلديك شك؟ اسألني.', nick: 'بقيت خطوة واحدة: أرسل اسم المستخدم في TradingView وسأنقل طلبك.', net: 'كدنا ننتهي. اختر شبكة الدفع وستصلك المحفظة.', wait: 'هل كل شيء واضح بخصوص الدفع؟ إذا لم تكن الشبكة أو التحويل واضحًا فاكتب هنا.\n\nدفعت بالفعل؟ اضغط الزر.', trial: 'Marshall Signal بانتظارك، ينقصنا فقط اسم المستخدم في TradingView. أرسله ونفتح لك 7 أيام مجانًا.' },
+    t: { m: 'شهر، ' + MONTH, y: 'سنة، ' + YEAR },
+    b: { new: 'أبدأ الآن', self: 'أتداول بنفسي', tool: 'لدي مؤشراتي الخاصة', app: '📈 افتح السوق', trial: '🎁 7 أيام مجانًا', pro: '⭐ قارن الخطط', ind: '🧩 المؤشرات الخمسة', read: '📘 كيف تقرأ الإشارة', ch: '📣 القناة', buy: '⭐ اشترك في Pro', m: 'شهر، ' + MONTH, y: 'سنة، ' + YEAR, first: 'أولًا 7 أيام مجانًا', other: 'شبكة أخرى', sent: '✅ قمت بالتحويل', q: 'اطرح سؤالًا', lang: '🌐 English / Русский' },
+    langSet: 'تم، سأكتب لك بالعربية من الآن. والتطبيق يُفتح بالعربية أيضًا.'
   }
 };
-const web = (text, tab) => ({ text, web_app: { url: APP + '?lang=' + (/[А-Яа-я]/.test(text) ? 'ru' : 'en') + (tab ? '&tab=' + tab : '') } });
+const web = (text, tab) => ({ text, web_app: { url: APP + '?lang=' + (/[А-Яа-я]/.test(text) ? 'ru' : /[\u0600-\u06FF]/.test(text) ? 'ar' : 'en') + (tab ? '&tab=' + tab : '') } });
 const cb = (text, data) => ({ text, callback_data: data });
 const rows = (...r) => ({ reply_markup: { inline_keyboard: r } });
 const K = {
-  hello: L => rows([cb(L.b.new, 'hi:new'), cb(L.b.self, 'hi:self')], [cb(L.b.tool, 'hi:tool')], [web(L.b.app)], [cb(L.b.lang, L === T.ru ? 'lang:en' : 'lang:ru')]),
+  hello: L => rows([cb(L.b.new, 'hi:new'), cb(L.b.self, 'hi:self')], [cb(L.b.tool, 'hi:tool')], [web(L.b.app)], [cb(L.b.lang, 'lang')]),
   new: L => rows([web(L.b.app)], [cb(L.b.trial, 'trial')]),
   self: L => rows([cb(L.b.trial, 'trial')], [web(L.b.read, 'signal')]),
   tool: L => rows([web(L.b.ind, 'ind')], [cb(L.b.trial, 'trial')]),
@@ -107,21 +163,21 @@ const K = {
 
 // Готовые ответы на частые вопросы. Всё, что не узнали, уходит живому человеку
 const FAQ = [
-  [/гарант|заработа|прибыл|доходн|сколько.{0,12}можно.{0,12}(поднять|сделать)|profit|guarantee|earn/i, 'Честно: прибыль никто не гарантирует, и стопы будут. Marshall показывает, где вход, где идея сломалась и куда цена может дойти. Решение и размер риска остаются за тобой.\n\nПоэтому сначала 7 дней бесплатно: увидишь на своих монетах, подходит ли он тебе.', 'Honestly: nobody guarantees profit and there will be stops. Marshall shows the entry, where the idea is broken and where price may go. The decision and risk are yours.\n\nThat is why the first 7 days are free.', 'trial'],
-  [/скид|промокод|дорог|дешевл|discount|expensive/i, 'Самый выгодный вариант: год за ' + YEAR + ', это $82.5 в месяц вместо $150.\n\nА чтобы не платить вслепую, сначала возьми 7 дней бесплатно.', 'The best value is a year for ' + YEAR + ', that is $82.5 a month instead of $150.\n\nTo avoid paying blindly, take 7 free days first.', 'pay'],
-  [/цен[аыуе]|стоит|стоимост|сколько (стоит|плат)|почём|почем|тариф|price|cost|how much/i, 'Месяц стоит ' + MONTH + ', год ' + YEAR + ', это $82.5 в месяц. Внутри все 5 закрытых индикаторов, новые версии и помощь с настройкой.\n\nПервые 7 дней Marshall Signal бесплатно.', 'A month is ' + MONTH + ', a year is ' + YEAR + '. All 5 closed indicators, new versions and help with setup.\n\nThe first 7 days of Marshall Signal are free.', 'pay'],
-  [/как.{0,10}(оплат|платить)|карт(ой|у|а|е)\b|крипт|usdt|trc|bep|кошел|how.{0,8}pay|card|wallet/i, 'Оплата криптовалютой. Выбираешь срок и сеть, потом тебе пишут с ' + SUPPORT + ' и присылают кошелёк. Автосписания нет.\n\nЕсли крипты пока нет, напиши об этом, живой человек подскажет, что можно сделать.', 'Payment is in crypto. You choose the term and network, then ' + SUPPORT + ' sends you a wallet. No auto-charge.', 'pay'],
-  [/как.{0,15}(постав|установ|добав|подключ|найти)|не (вижу|видно|могу найти)|где (он|индикатор)|install|where.{0,10}indicator/i, 'Когда доступ открыт: график в TradingView, «Индикаторы», раздел «По приглашению» (Invite-only), нажми на Marshall. Не видно, обнови страницу и проверь, что вошёл под тем ником, который прислал.\n\nНе получилось? Напиши свой ник, проверим.', 'Once access is open: TradingView chart, Indicators, Invite-only scripts, click Marshall. Not there? Refresh and check that you are logged in with the username you sent.', 'read'],
-  [/оповещ|уведомл|алерт|alert|notif/i, 'В TradingView нажми на часы «Оповещения», создай новое, в условии выбери Marshall Signal и «Любой вызов функции alert()». Отметь «Уведомление в приложении», и сигнал придёт на телефон.', 'In TradingView open Alerts, create one, choose Marshall Signal and "Any alert() function call". Tick app notifications and it comes to your phone.', 'read'],
-  [/таймфрейм|какой тф|на каком (тф|тайм)|timeframe/i, 'Marshall Signal: 15м, 30м и 1ч. На 5м сигналов много, и комиссия съедает результат. Перед входом посмотри, куда смотрит 4ч.', 'Marshall Signal: 15m, 30m and 1h. On 5m there are many signals and fees eat the result. Check where 4h points first.', 'read'],
-  [/(какие|на каких) (монет|пар)|форекс|акци[ия]|золот|which coins|forex|stocks|gold/i, 'На TradingView Marshall ставится на любой график: крипта, форекс, золото, акции. Делали и проверяли его на крипте, поэтому на других рынках сначала посмотри на демо.', 'On TradingView Marshall works on any chart. It was built and tested on crypto, so try other markets on a demo first.', 'trial'],
-  [/платн.{0,15}tradingview|tradingview.{0,15}(платн|бесплатн)|подписк.{0,12}tradingview/i, 'Платный TradingView не нужен, на бесплатном всё работает. Платный даёт больше оповещений и индикаторов на одном графике.', 'No paid TradingView needed. A paid plan only gives more alerts and indicators per chart.', 'trial'],
-  [/обман|развод|мошен|scam|почему.{0,10}довер/i, 'Правильно, что спрашиваешь. Поэтому первые 7 дней бесплатно, без карты и списаний. Ключей и паролей мы не просим, деньги в управление не берём. Лично пишут только с ' + SUPPORT + '.', 'Good question. That is why the first 7 days are free, no card. We never ask for keys or passwords and do not manage money. Only ' + SUPPORT + ' writes personally.', 'trial']
+  [/гарант|заработа|прибыл|доходн|сколько.{0,12}можно.{0,12}(поднять|сделать)|profit|guarantee|earn|ربح|أرباح|ضمان|مضمون/i, 'Честно: прибыль никто не гарантирует, и стопы будут. Marshall показывает, где вход, где идея сломалась и куда цена может дойти. Решение и размер риска остаются за тобой.\n\nПоэтому сначала 7 дней бесплатно: увидишь на своих монетах, подходит ли он тебе.', 'Honestly: nobody guarantees profit and there will be stops. Marshall shows the entry, where the idea is broken and where price may go. The decision and risk are yours.\n\nThat is why the first 7 days are free.', 'بصراحة: لا أحد يضمن الربح، وستكون هناك خسائر. يوضح Marshall أين الدخول، وأين تفشل الفكرة، وإلى أين قد يصل السعر. القرار والمخاطرة عليك.\n\nلذلك أول 7 أيام مجانية.', 'trial'],
+  [/скид|промокод|дорог|дешевл|discount|expensive|خصم|غالي|أرخص|تخفيض/i, 'Самый выгодный вариант: год за ' + YEAR + ', это $82.5 в месяц вместо $150.\n\nА чтобы не платить вслепую, сначала возьми 7 дней бесплатно.', 'The best value is a year for ' + YEAR + ', that is $82.5 a month instead of $150.\n\nTo avoid paying blindly, take 7 free days first.', 'أفضل قيمة هي السنة بسعر ' + YEAR + '، أي $82.5 في الشهر بدلًا من $150.\n\nوحتى لا تدفع دون تجربة، خذ 7 أيام مجانية أولًا.', 'pay'],
+  [/цен[аыуе]|стоит|стоимост|сколько (стоит|плат)|почём|почем|тариф|price|cost|how much|سعر|بكم|كم (يكلف|الاشتراك)|تكلفة/i, 'Месяц стоит ' + MONTH + ', год ' + YEAR + ', это $82.5 в месяц. Внутри все 5 закрытых индикаторов, новые версии и помощь с настройкой.\n\nПервые 7 дней Marshall Signal бесплатно.', 'A month is ' + MONTH + ', a year is ' + YEAR + '. All 5 closed indicators, new versions and help with setup.\n\nThe first 7 days of Marshall Signal are free.', 'الشهر ' + MONTH + ' والسنة ' + YEAR + '. يشمل المؤشرات الخمسة المغلقة والإصدارات الجديدة والمساعدة في الضبط.\n\nأول 7 أيام من Marshall Signal مجانية.', 'pay'],
+  [/как.{0,10}(оплат|платить)|карт(ой|у|а|е)\b|крипт|usdt|trc|bep|кошел|how.{0,8}pay|card|wallet|(كيف|طريقة).{0,12}(ادفع|أدفع|الدفع)|محفظة|بطاقة/i, 'Оплата криптовалютой. Выбираешь срок и сеть, потом тебе пишут с ' + SUPPORT + ' и присылают кошелёк. Автосписания нет.\n\nЕсли крипты пока нет, напиши об этом, живой человек подскажет, что можно сделать.', 'Payment is in crypto. You choose the term and network, then ' + SUPPORT + ' sends you a wallet. No auto-charge.', 'الدفع بالعملات الرقمية. تختار المدة والشبكة ثم يرسل لك ' + SUPPORT + ' المحفظة. لا يوجد خصم تلقائي.\n\nليس لديك عملات رقمية؟ اكتب ذلك هنا وسيخبرك شخص حقيقي بما يمكن فعله.', 'pay'],
+  [/как.{0,15}(постав|установ|добав|подключ|найти)|не (вижу|видно|могу найти)|где (он|индикатор)|install|where.{0,10}indicator|(كيف|طريقة).{0,15}(أضيف|تركيب|تثبيت|أجد)|لا (أرى|أجد)/i, 'Когда доступ открыт: график в TradingView, «Индикаторы», раздел «По приглашению» (Invite-only), нажми на Marshall. Не видно, обнови страницу и проверь, что вошёл под тем ником, который прислал.\n\nНе получилось? Напиши свой ник, проверим.', 'Once access is open: TradingView chart, Indicators, Invite-only scripts, click Marshall. Not there? Refresh and check that you are logged in with the username you sent.', 'عندما يُفتح الوصول: الرسم البياني في TradingView، ثم Indicators، ثم Invite-only scripts، واضغط Marshall. لا تراه؟ حدّث الصفحة وتأكد أنك دخلت باسم المستخدم الذي أرسلته.', 'read'],
+  [/оповещ|уведомл|алерт|alert|notif|تنبيه|إشعار/i, 'В TradingView нажми на часы «Оповещения», создай новое, в условии выбери Marshall Signal и «Любой вызов функции alert()». Отметь «Уведомление в приложении», и сигнал придёт на телефон.', 'In TradingView open Alerts, create one, choose Marshall Signal and "Any alert() function call". Tick app notifications and it comes to your phone.', 'في TradingView افتح Alerts وأنشئ تنبيهًا واختر Marshall Signal ثم "Any alert() function call". فعّل إشعارات التطبيق وستصلك الإشارة على الهاتف.', 'read'],
+  [/таймфрейм|какой тф|на каком (тф|тайм)|timeframe|إطار|فريم/i, 'Marshall Signal: 15м, 30м и 1ч. На 5м сигналов много, и комиссия съедает результат. Перед входом посмотри, куда смотрит 4ч.', 'Marshall Signal: 15m, 30m and 1h. On 5m there are many signals and fees eat the result. Check where 4h points first.', 'Marshall Signal: الأفضل 15m و30m و1h. على 5m الإشارات كثيرة والرسوم تأكل النتيجة. انظر أولًا إلى اتجاه 4h.', 'read'],
+  [/(какие|на каких) (монет|пар)|форекс|акци[ия]|золот|which coins|forex|stocks|gold|ذهب|الذهب|فوركس|أسهم|أي عمل/i, 'На TradingView Marshall ставится на любой график, но делали и проверяли его на крипте.\n\nПо золоту в приложении есть тренд, блоки и уровни, без входов: на проверке за 3 месяца Marshall Signal на золоте был в минусе. На других рынках сначала посмотри на демо.', 'On TradingView Marshall goes on any chart, but it was built and tested on crypto.\n\nFor gold the app shows trend, blocks and levels without entries: in a 3-month test Marshall Signal lost on gold. Try other markets on a demo first.', 'في TradingView يعمل Marshall على أي رسم بياني، لكنه بُني واختُبر على العملات الرقمية. على الذهب نعرض في التطبيق الاتجاه والمناطق والمستويات بدون نقاط دخول: في اختبار ثلاثة أشهر كانت نتيجة Marshall Signal على الذهب سلبية.', 'trial'],
+  [/платн.{0,15}tradingview|tradingview.{0,15}(платн|бесплатн)|подписк.{0,12}tradingview|(tradingview|تريدنج).{0,15}مدفوع/i, 'Платный TradingView не нужен, на бесплатном всё работает. Платный даёт больше оповещений и индикаторов на одном графике.', 'No paid TradingView needed. A paid plan only gives more alerts and indicators per chart.', 'لا تحتاج إلى TradingView مدفوع. الاشتراك المدفوع يعطي فقط تنبيهات ومؤشرات أكثر على الرسم الواحد.', 'trial'],
+  [/обман|развод|мошен|scam|почему.{0,10}довер|نصب|احتيال|ثقة/i, 'Правильно, что спрашиваешь. Поэтому первые 7 дней бесплатно, без карты и списаний. Ключей и паролей мы не просим, деньги в управление не берём. Лично пишут только с ' + SUPPORT + '.', 'Good question. That is why the first 7 days are free, no card. We never ask for keys or passwords and do not manage money. Only ' + SUPPORT + ' writes personally.', 'سؤال في محله. لذلك أول 7 أيام مجانية وبدون بطاقة. لا نطلب المفاتيح أو كلمات المرور ولا ندير الأموال. يراسلك شخصيًا الحساب ' + SUPPORT + ' فقط.', 'trial']
 ];
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const lang = u => (/^(ru|uk|be|kk)/.test(u.language_code || '') ? 'ru' : 'en');
-const date = (t, l) => new Date(t + 7 * HOUR).toLocaleDateString(l === 'ru' ? 'ru-RU' : 'en-GB', { day: 'numeric', month: 'long', ...(t - Date.now() > 300 * DAY ? { year: 'numeric' } : {}), timeZone: 'UTC' });
+const lang = u => (/^(ru|uk|be|kk)/.test(u.language_code || '') ? 'ru' : /^ar/.test(u.language_code || '') ? 'ar' : 'en');
+const date = (t, l) => new Date(t + 7 * HOUR).toLocaleDateString({ ru: 'ru-RU', en: 'en-GB', ar: 'ar-AE-u-nu-latn' }[l], { day: 'numeric', month: 'long', ...(t - Date.now() > 300 * DAY ? { year: 'numeric' } : {}), timeZone: 'UTC' });
 function findNick(text, asked) {
   const t = text.trim();
   let m = t.match(/tradingview\.com\/u\/([A-Za-z0-9_.-]{2,40})/i); if (m) return m[1];
@@ -147,16 +203,16 @@ class Bot {
 
   card(u, p, head, extra, kind) {
     const who = '<a href="tg://user?id=' + u.id + '">' + esc([u.first_name, u.last_name].filter(Boolean).join(' ') || 'без имени') + '</a>' + (u.username ? ' (@' + esc(u.username) + ')' : '');
-    const info = [p.nick && 'Ник TradingView: <code>' + esc(p.nick) + '</code>', p.want && 'Срок: ' + T.ru.t[p.want], p.net && 'Сеть: ' + esc(p.net), p.who && 'О себе: ' + T.ru.b[p.who].toLowerCase(), p.trial && 'Пробный: ' + (p.trial > this.now ? 'до ' : 'был, закончился ') + date(p.trial, 'ru'), p.paid && 'Pro: ' + (p.paid > this.now ? 'до ' : 'закончился ') + date(p.paid, 'ru')].filter(Boolean);
+    const info = [p.nick && 'Ник TradingView: <code>' + esc(p.nick) + '</code>', p.want && 'Срок: ' + T.ru.t[p.want], p.net && 'Сеть: ' + (/^USDT/.test(p.net) ? esc(p.net) : 'другая, обсудить лично'), p.who && 'О себе: ' + T.ru.b[p.who].toLowerCase(), p.trial && 'Пробный: ' + (p.trial > this.now ? 'до ' : 'был, закончился ') + date(p.trial, 'ru'), p.paid && 'Pro: ' + (p.paid > this.now ? 'до ' : 'закончился ') + date(p.paid, 'ru')].filter(Boolean);
     const btn = kind === 'trial' ? [[cb('✅ Доступ открыл, 7 дней', 'a:trial:7:' + u.id)], [cb('3 дня', 'a:trial:3:' + u.id), cb('Оплатил месяц', 'a:paid:1:' + u.id)]] : kind === 'pay' ? [[cb('💰 Оплатил месяц', 'a:paid:1:' + u.id), cb('💰 Оплатил год', 'a:paid:12:' + u.id)]] : null;
-    return this.say(ADMIN, head + '\nОт: ' + who + ', язык ' + (p.l === 'en' ? 'английский' : 'русский') + ' (Telegram: ' + esc(u.language_code || '?') + ')' + (info.length ? '\n' + info.join('\n') : '') + (extra || '') + '\n\nОтветь на это сообщение, и ответ уйдёт человеку.\nid:' + u.id, { parse_mode: 'HTML', ...(btn ? { reply_markup: { inline_keyboard: btn } } : {}) });
+    return this.say(ADMIN, head + '\nОт: ' + who + ', язык ' + ({ en: 'английский', ar: 'арабский' }[p.l] || 'русский') + ' (Telegram: ' + esc(u.language_code || '?') + ')' + (info.length ? '\n' + info.join('\n') : '') + (extra || '') + '\n\nОтветь на это сообщение, и ответ уйдёт человеку.\nid:' + u.id, { parse_mode: 'HTML', ...(btn ? { reply_markup: { inline_keyboard: btn } } : {}) });
   }
 
   // Шаг воронки: start, trial (ждём ник), pick (выбирает срок), nick (ник для Pro), net (сеть), wait (ждём оплату)
   async action(u, chat, act, p) {
-    const sw = act.match(/^lang:(ru|en)$/);
+    const sw = act.match(/^lang:(ru|en|ar)$/);
     if (sw) { p.lang = p.l = sw[1]; await this.put(u.id, p); const N = T[p.l]; await this.say(chat, N.langSet); return p.step && p.step !== 'start' ? null : this.say(chat, N.hello(u.first_name), K.hello(N)); }
-    if (act === 'lang' || act === 'language') return this.say(chat, 'Язык / Language', rows([cb('Русский', 'lang:ru'), cb('English', 'lang:en')]));
+    if (act === 'lang' || act === 'language') return this.say(chat, 'Language / اللغة / Язык', rows([cb('English', 'lang:en'), cb('العربية', 'lang:ar')], [cb('Русский', 'lang:ru')]));
     const L = T[p.l], go = s => { p.step = s; p.stepAt = this.now; p.nudged = 0; };
     const active = p.paid > this.now;
     if (act === 'start') { if (!p.step) go('start'); await this.put(u.id, p); return this.say(chat, L.hello(u.first_name), K.hello(L)); }
@@ -175,7 +231,7 @@ class Bot {
     if (act.startsWith('net:')) {
       if (!p.want) return this.action(u, chat, 'pay', p);
       if (!p.nick) { go('nick'); await this.put(u.id, p); return this.say(chat, L.askNick(L.t[p.want])); }
-      p.net = act.slice(4) === 'other' ? (p.l === 'ru' ? 'другая, обсудим лично' : 'other, to discuss') : act.slice(4).slice(0, 20);
+      p.net = act.slice(4) === 'other' ? { ru: 'другая, обсудим лично', en: 'other, to discuss', ar: 'شبكة أخرى، نتفق عليها' }[p.l] : act.slice(4).slice(0, 20);
       go('wait'); await this.put(u.id, p);
       await this.card(u, p, '💳 Покупает Marshall Pro', '\n\nНажми на имя, напиши с ' + SUPPORT + ' и дай кошелёк для этой сети.', 'pay');
       return this.say(chat, L.done(L.t[p.want], p.nick, p.net), K.sent(L));
@@ -194,7 +250,7 @@ class Bot {
     const c = text.match(/^\/(\w+)(?:@\w+)?(?:\s+(\w+))?/);
     if (c) {
       // из приложения приходит, например, trial_en: действие и выбранный там язык
-      const a = (c[1] === 'start' ? c[2] || 'start' : c[1]).match(/^(\w*?)(?:_(ru|en))?$/); if (a[2]) p.lang = p.l = a[2];
+      const a = (c[1] === 'start' ? c[2] || 'start' : c[1]).match(/^(\w*?)(?:_(ru|en|ar))?$/); if (a[2]) p.lang = p.l = a[2];
       return this.action(u, m.chat.id, a[1] || 'start', p);
     }
     const nick = text && findNick(text, p.step === 'trial' || p.step === 'nick');
@@ -213,7 +269,7 @@ class Bot {
     await this.put(u.id, p);
     await this.card(u, p, f ? '💬 Спросил, бот ответил сам' : p.step === 'check' && !text ? '🧾 Прислал подтверждение перевода' : '💬 Вопрос, ждёт ответа', text ? '\n\n' + esc(text.slice(0, 3000)) : '', p.step === 'check' ? 'pay' : null);
     if (!text) await this.call('copyMessage', { chat_id: ADMIN, from_chat_id: m.chat.id, message_id: m.message_id });
-    if (f) { const k = f[3] === 'pay' ? K.term(L, p.trial) : f[3] === 'read' ? rows([web(L.b.read, 'signal')]) : p.trial ? K.buy(L) : rows([cb(L.b.trial, 'trial')]); return this.say(m.chat.id, p.l === 'ru' ? f[1] : f[2], k); }
+    if (f) { const k = f[4] === 'pay' ? K.term(L, p.trial) : f[4] === 'read' ? rows([web(L.b.read, 'signal')]) : p.trial ? K.buy(L) : rows([cb(L.b.trial, 'trial')]); return this.say(m.chat.id, f[{ ru: 1, en: 2, ar: 3 }[p.l]], k); }
     return this.say(m.chat.id, p.step === 'check' ? L.paidClaim.split('\n\n')[0] : L.human, p.step === 'check' ? {} : rows([web(L.b.app), web(L.b.ind, 'ind')]));
   }
 
@@ -296,9 +352,9 @@ class Bot {
               const q = SEQ[t[0]], days = t[0] !== 'trial' ? (now - t[1]) / DAY : now < p.trial ? Math.min(7, (now - t[1]) / DAY) : 7 + (now - p.trial) / DAY;
               let i = (p.sq || {})[t[0]] || 0; while (i < q.length - 1 && days >= q[i + 1][0]) i++;
               if (i < q.length && days >= q[i][0]) {
-                const [, ru, en, btn, where] = q[i], e = p.l === 'en' ? 1 : 0, b = btn && (where.startsWith('bot:') ? cb(btn[e], where.slice(4)) : web(btn[e], where));
+                const [, ru, en, btn, where] = q[i], A = p.l === 'ar' && SEQ_AR[t[0]][i], e = p.l === 'en' ? 1 : 0, name = btn && (A ? A[1] : btn[e]), b = btn && (where.startsWith('bot:') ? cb(name, where.slice(4)) : web(name, where));
                 p.sq = { ...p.sq, [t[0]]: i + 1 }; p.lastN = now; sent++;
-                await this.say(uid, (e ? en : ru) + (t[0] === 'paid' ? '' : e ? '\n\nStop messages: /stop' : '\n\nНе присылать: /stop'), b ? rows([b]) : {});
+                await this.say(uid, (A ? A[0] : e ? en : ru) + (t[0] === 'paid' ? '' : A ? '\n\nلإيقاف الرسائل: /stop' : e ? '\n\nStop messages: /stop' : '\n\nНе присылать: /stop'), b ? rows([b]) : {});
               }
             }
           }
@@ -331,7 +387,7 @@ export default {
       if (req.method !== 'POST') return new Response(null, { status: 204, headers });
       const text = await req.text(); let b = {}, u = null;
       try { b = text.length < 5000 ? JSON.parse(text) : {}; u = await appUser(String(b.d || ''), env.TELEGRAM_BOT_TOKEN, Date.now()); } catch (e) { u = null; }
-      if (!u || !u.id || !/^(ru|en)$/.test(b.l)) return new Response('no', { status: 403, headers });
+      if (!u || !u.id || !/^(ru|en|ar)$/.test(b.l)) return new Response('no', { status: 403, headers });
       const bot = new Bot(env), p = await bot.get(u.id); p.lang = p.l = b.l; await bot.put(u.id, p);
       return new Response('ok', { headers });
     }
@@ -353,4 +409,4 @@ export default {
   },
   async scheduled(ev, env, ctx) { await new Bot(env).tick(); }
 };
-export { Bot, findNick, FAQ, SEQ, T, sign };
+export { SEQ_AR, Bot, findNick, FAQ, SEQ, T, sign };
