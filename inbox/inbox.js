@@ -4,7 +4,7 @@ const fs = require('fs');
 const path = require('path');
 const cfg = JSON.parse(fs.readFileSync(path.join(__dirname, 'config.json'), 'utf8'));
 const TOKEN = process.env.TELEGRAM_BOT_TOKEN || '';
-const ADMIN = String(process.env.ADMIN_CHAT_ID || cfg.adminChat || '');
+let ADMIN = String(process.env.ADMIN_CHAT_ID || cfg.adminChat || '');
 const API = (process.env.TG_API || 'https://api.telegram.org') + '/bot' + TOKEN + '/';
 const MAX_PER_USER = 5;
 
@@ -37,7 +37,7 @@ async function call(method, body) {
     }
     if (j.ok) return j.result;
     if (j.error_code === 429) { await new Promise(f => setTimeout(f, (j.parameters.retry_after || 1) * 1000)); continue; }
-    throw Object.assign(new Error(method + ': ' + j.error_code), { code: j.error_code });
+    throw Object.assign(new Error(method + ': ' + j.error_code), { code: j.error_code, moved: j.parameters && j.parameters.migrate_to_chat_id });
   }
   throw new Error(method + ': too many retries');
 }
@@ -93,6 +93,9 @@ async function main() {
     console.log('группа команды не указана; в очереди: ' + ups.length + ', групп с командой /id: ' + groups.size);
     return;
   }
+  // проверяем группу до разбора очереди: если она недоступна, сообщения людей остаются в очереди
+  try { await call('sendChatAction', { chat_id: ADMIN, action: 'typing' }); }
+  catch (e) { if (!e.moved) throw new Error('группа команды недоступна (' + e.message + ')'); ADMIN = String(e.moved); console.log('группа сменила номер на ' + ADMIN + ', обновите config.json'); }
   let offset, done = 0, failed = 0; const count = {};
   for (;;) {
     const ups = await call('getUpdates', { offset, limit: 100, timeout: 0, allowed_updates: ['message'] });
