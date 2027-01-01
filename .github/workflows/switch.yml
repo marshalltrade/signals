@@ -1,0 +1,35 @@
+name: Marshall bot switch
+
+on:
+  workflow_dispatch:
+    inputs:
+      host:
+        description: "Адрес нового бота, https://имя.workers.dev"
+        type: string
+        default: ""
+      back:
+        description: "Вернуть прежнего бота"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: marshall-inbox
+  cancel-in-progress: false
+
+jobs:
+  switch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node bot/switch.js
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          HOST: ${{ inputs.host }}
+          BACK: ${{ inputs.back }}

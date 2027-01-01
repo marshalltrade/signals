@@ -15,12 +15,12 @@ const T = {
     hello: 'Привет! Это Marshall Trade. Рад, что ты здесь.\n\nШаг 1. Открой приложение: там видно, куда смотрит рынок и где сейчас вход, стоп и тейки.\n\nШаг 2. Понравится, поставь Marshall Signal на свой TradingView. Первые 7 дней бесплатно, карта не нужна. Нажми «7 дней бесплатно на моём графике» или просто пришли сюда свой ник TradingView.\n\nЕсть вопрос? Напиши его здесь, ответит живой человек.',
     trial: 'Пробный доступ к Marshall Signal: 7 дней, без карты.\n\nПришли одним сообщением свой ник на TradingView, например: Trader_123\n\nНик виден в TradingView, если нажать на свой профиль.',
     had: 'Пробный период у тебя уже был, он даётся один раз. Чтобы пользоваться дальше, оформи Pro.',
-    nick: n => 'Принял ник: ' + n + '\n\nЧто дальше:\n1. Откроем Marshall Signal и напишем сюда. Доступ даёт живой человек, поэтому не мгновенно.\n2. 7 дней пользуешься бесплатно. Сейчас платить ничего не нужно.\n3. Понравится, переходи на Marshall Pro: все 5 индикаторов, $150 в месяц, за год дешевле. Не понравится, доступ просто закроется, списаний нет.\n\nОшибся в нике? Пришли правильный.',
+    nick: n => 'Принял ник: ' + n + '\n\nЧто дальше:\n1. Откроем Marshall Signal и напишем сюда. Доступ даёт живой человек, поэтому не мгновенно.\n2. 7 дней пользуешься бесплатно. Сейчас платить ничего не нужно.\n3. Понравится, переходи на Marshall Pro: все 5 индикаторов, $150 в месяц или $990 за год. Не понравится, доступ просто закроется, списаний нет.\n\nОшибся в нике? Пришли правильный.',
     nickPay: n => 'Принял ник: ' + n + '\n\nДальше тебе напишут с аккаунта ' + cfg.support + ' и пришлют реквизиты. После оплаты откроем на этот ник все 5 индикаторов, и бот сообщит здесь.\n\nОшибся в нике? Пришли правильный.',
-    term: (y, n) => 'Записал: Marshall Pro ' + (y ? 'на год' : 'на месяц, $150') + '.\n\n' + (n ? 'Ник TradingView: ' + n + '. Если он другой, пришли новый.\n\n' : 'Пришли одним сообщением свой ник TradingView, на него откроем доступ.\n\n') + 'Дальше тебе напишут с аккаунта ' + cfg.support + ' и пришлют ' + (y ? 'точную сумму за год и реквизиты' : 'реквизиты') + '. Оплата криптовалютой. Кто-то другой от имени Marshall: мошенник.',
+    term: (y, n) => 'Записал: Marshall Pro ' + (y ? 'на год, $990' : 'на месяц, $150') + '.\n\n' + (n ? 'Ник TradingView: ' + n + '. Если он другой, пришли новый.\n\n' : 'Пришли одним сообщением свой ник TradingView, на него откроем доступ.\n\n') + 'Дальше тебе напишут с аккаунта ' + cfg.support + ' и пришлют реквизиты. Оплата криптовалютой. Кто-то другой от имени Marshall: мошенник.',
     question: 'Сообщение получил, передал команде. Ответ придёт в этот чат.',
     ask: 'Напиши свой вопрос одним сообщением, ответ придёт сюда.',
-    pay: 'Marshall Pro: все 5 закрытых индикаторов, любая монета и таймфрейм, помощь с настройкой.\n\nМесяц: $150\nГод: выходит дешевле, точную сумму скажем лично\n\nКак это проходит:\n1. Выбираешь срок кнопкой ниже.\n2. Тебе пишут с аккаунта ' + cfg.support + ' и присылают реквизиты, оплата криптовалютой.\n3. Открываем все 5 индикаторов на твой ник TradingView, бот пишет, до какого числа.\n\nАвтосписания нет. За 3 дня до конца напомню.',
+    pay: 'Marshall Pro: все 5 закрытых индикаторов, любая монета и таймфрейм, помощь с настройкой.\n\nМесяц: $150\nГод: $990, это $82.5 в месяц вместо $150\n\nКак это проходит:\n1. Выбираешь срок кнопкой ниже.\n2. Тебе пишут с аккаунта ' + cfg.support + ' и присылают реквизиты, оплата криптовалютой.\n3. Открываем все 5 индикаторов на твой ник TradingView, бот пишет, до какого числа.\n\nАвтосписания нет. За 3 дня до конца напомню.',
     open: (d, n) => 'Доступ к Marshall Signal открыт' + (n ? ' для ' + n : '') + ', до ' + d + '.\n\nГде найти: TradingView, график, «Индикаторы», раздел «По приглашению» (Invite-only). Если его не видно, обнови страницу.\n\nНачни с 15м или 1ч. Не получается? Напиши сюда.',
     paid: d => 'Оплата получена, спасибо! Pro активен до ' + d + '.\n\nИндикаторы лежат в TradingView: «Индикаторы», раздел «По приглашению» (Invite-only). За 3 дня до конца срока напомню.',
     soonT: d => 'Пробный доступ к Marshall Signal закончится ' + d + '.\n\nЕсли он прижился на твоём графике, оформи Pro: Marshall Signal останется, и к нему добавятся ещё четыре. Блоки с объёмом, лимитки со стопом до 3%, карта структуры и возврат к большому объёму.\n\nАвтосписания нет. Ничего не сделаешь, доступ просто закроется.',
@@ -29,18 +29,18 @@ const T = {
     endP: 'Срок Pro закончился. Продлить можно в любой момент, индикаторы вернутся на тот же ник.',
     stop: 'Понял, больше не присылаю. Писать сюда можно как обычно.',
     wa: 'Готово. Завтра пришлю первое: как читать сетап за минуту.\n\nВсего будет 4 коротких сообщения за 12 дней. Не понравится, напиши /stop.',
-    b: { m1: 'Месяц, $150', m12: 'Год, дешевле', mine: '🎁 7 дней бесплатно на моём графике', app: '📈 Открыть рынок сегодня', trial: '🎁 7 дней бесплатно', pro: '⭐ Что входит в Pro', free: '🧩 Бесплатные индикаторы', base: '📘 Как читать график', ch: '📣 Канал', buy: '⭐ Оформить Pro' }
+    b: { m1: 'Месяц, $150', m12: 'Год, $990', mine: '🎁 7 дней бесплатно на моём графике', app: '📈 Открыть рынок сегодня', trial: '🎁 7 дней бесплатно', pro: '⭐ Что входит в Pro', free: '🧩 Бесплатные индикаторы', base: '📘 Как читать график', ch: '📣 Канал', buy: '⭐ Оформить Pro' }
   },
   en: {
     hello: 'Hi! This is Marshall Trade, good to see you.\n\nStep 1. Open the app: it shows where the market points and where the entry, stop and targets are (in Russian for now).\n\nStep 2. Like it? Put Marshall Signal on your own TradingView. The first 7 days are free, no card. Tap the 7 days button or just send your TradingView username here.\n\nHave a question? Type it here, a real person answers.',
     trial: 'Trial access to Marshall Signal: 7 days, no card.\n\nSend your TradingView username in one message, for example: Trader_123',
     had: 'You have already had the trial, it is given once. To keep using it, get Pro.',
-    nick: n => 'Got your username: ' + n + '\n\nWhat happens next:\n1. We open Marshall Signal and write here. A real person does it, so it may take a while.\n2. You use it free for 7 days. Nothing to pay now.\n3. Like it? Move to Marshall Pro: all 5 indicators, $150 a month, a year costs less. Not for you? Access simply closes, no charges.\n\nA typo in the username? Send the right one.',
+    nick: n => 'Got your username: ' + n + '\n\nWhat happens next:\n1. We open Marshall Signal and write here. A real person does it, so it may take a while.\n2. You use it free for 7 days. Nothing to pay now.\n3. Like it? Move to Marshall Pro: all 5 indicators, $150 a month or $990 a year. Not for you? Access simply closes, no charges.\n\nA typo in the username? Send the right one.',
     nickPay: n => 'Got your username: ' + n + '\n\nNext, ' + cfg.support + ' will message you with payment details. After payment we open all 5 indicators for this username and the bot tells you here.\n\nA typo? Send the right one.',
-    term: (y, n) => 'Noted: Marshall Pro ' + (y ? 'for a year' : 'for a month, $150') + '.\n\n' + (n ? 'TradingView username: ' + n + '. If it is different, send the new one.\n\n' : 'Send your TradingView username in one message, we open access for it.\n\n') + 'Next, ' + cfg.support + ' will message you with ' + (y ? 'the exact yearly price and ' : '') + 'payment details. Payment is in crypto. Anyone else writing on behalf of Marshall is a scammer.',
+    term: (y, n) => 'Noted: Marshall Pro ' + (y ? 'for a year, $990' : 'for a month, $150') + '.\n\n' + (n ? 'TradingView username: ' + n + '. If it is different, send the new one.\n\n' : 'Send your TradingView username in one message, we open access for it.\n\n') + 'Next, ' + cfg.support + ' will message you with ' + 'payment details. Payment is in crypto. Anyone else writing on behalf of Marshall is a scammer.',
     question: 'Got your message and passed it to the team. The answer will come to this chat.',
     ask: 'Type your question in one message, the answer will come here.',
-    pay: 'Marshall Pro: all 5 closed indicators, any coin and timeframe, help with setup.\n\nMonth: $150\nYear: costs less, we tell you the exact price personally\n\nHow it works:\n1. Choose a term below.\n2. ' + cfg.support + ' messages you with payment details, payment is in crypto.\n3. We open all 5 indicators for your TradingView username and the bot tells you the end date.\n\nNo auto-charge. I will remind you 3 days before the end.',
+    pay: 'Marshall Pro: all 5 closed indicators, any coin and timeframe, help with setup.\n\nMonth: $150\nYear: $990, that is $82.5 a month instead of $150\n\nHow it works:\n1. Choose a term below.\n2. ' + cfg.support + ' messages you with payment details, payment is in crypto.\n3. We open all 5 indicators for your TradingView username and the bot tells you the end date.\n\nNo auto-charge. I will remind you 3 days before the end.',
     open: (d, n) => 'Access to Marshall Signal is open' + (n ? ' for ' + n : '') + ', until ' + d + '.\n\nWhere to find it: TradingView chart, Indicators, Invite-only scripts. If it is not there, refresh the page.\n\nStart with 15m or 1h. Any trouble? Write here.',
     paid: d => 'Payment received, thank you! Pro is active until ' + d + '.\n\nFind the indicators in TradingView: Indicators, Invite-only scripts. I will remind you 3 days before the end.',
     soonT: d => 'Your Marshall Signal trial ends on ' + d + '.\n\nIf it earned a place on your chart, get Pro: Marshall Signal stays and four more come with it. Volume blocks, limit entries with a stop up to 3%, a structure map and returns to big volume.\n\nNo auto-charge. Do nothing and access simply closes.',
@@ -49,7 +49,7 @@ const T = {
     endP: 'Your Pro has ended. You can renew any time, the indicators come back to the same username.',
     stop: 'Got it, I will not send more. You can still write here as usual.',
     wa: 'Done. Tomorrow I will send the first one: how to read a setup in a minute.\n\nFour short messages over 12 days. Not for you? Send /stop.',
-    b: { m1: 'Month, $150', m12: 'Year, costs less', mine: '🎁 7 days free on my chart', app: '📈 Open the app', trial: '🎁 7 days free', pro: '⭐ What is in Pro', free: '🧩 Free indicators', base: '📘 How to read it', ch: '📣 Channel', buy: '⭐ Get Pro' }
+    b: { m1: 'Month, $150', m12: 'Year, $990', mine: '🎁 7 days free on my chart', app: '📈 Open the app', trial: '🎁 7 days free', pro: '⭐ What is in Pro', free: '🧩 Free indicators', base: '📘 How to read it', ch: '📣 Channel', buy: '⭐ Get Pro' }
   }
 };
 // Сопровождение: [через сколько дней, русский текст, английский текст, кнопка, экран приложения или bot:команда]
@@ -155,7 +155,7 @@ async function fromUser(m) {
   if (term) me.want = term;
   if ((act === 'pay' || term) && !(me.paid > Date.now())) { st[u.id] = { ...me, payAt: Date.now(), sq: { ...me.sq, pay: 0 } }; saveState(); }
   if (act === 'trial') return me.trial ? say(m.chat.id, L.had, { reply_markup: kb.buy(L) }) : say(m.chat.id, L.trial);
-  if (term) { await card('💳 Хочет Pro: ' + (term === 'год' ? 'ГОД, назови сумму' : 'месяц, $150') + (me.nick ? '' : ', ник ещё не прислал'), how); return say(m.chat.id, L.term(term === 'год', me.nick)); }
+  if (term) { await card('💳 Хочет Pro: ' + (term === 'год' ? 'ГОД, $990' : 'месяц, $150') + (me.nick ? '' : ', ник ещё не прислал'), how); return say(m.chat.id, L.term(term === 'год', me.nick)); }
   if (act === 'pay') { await card('💳 Хочет оформить Pro', how); return say(m.chat.id, L.pay, { reply_markup: kb.pay(L) }); }
   if (act === 'question' || act === 'paysupport') return say(m.chat.id, L.ask);
   if (act === 'stop') { st[u.id] = { ...me, mute: true }; saveState(); return say(m.chat.id, L.stop); }
@@ -248,7 +248,7 @@ async function main() {
   if (!TOKEN) throw new Error('нет TELEGRAM_BOT_TOKEN');
   const me = await call('getMe');
   const hook = await call('getWebhookInfo');
-  if (hook.url) throw new Error('у бота включён webhook, входящие забирает другой сервис');
+  if (hook.url) return console.log('бот переехал на Cloudflare, здесь делать нечего');
   if (!ADMIN) { // группа ещё не указана: очередь только просматриваем, ничего из неё не забираем
     const ups = await call('getUpdates', { limit: 100, timeout: 0, allowed_updates: ['message'] });
     const groups = new Set(ups.map(u => u.message).filter(m => m && m.chat.type !== 'private' && /^\/id(@\w+)?$/.test(m.text || '')).map(m => m.chat.id));
