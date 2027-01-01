@@ -110,7 +110,7 @@ async function fromUser(m) {
   const u = m.from, l = lang(u), L = T[l], text = m.text || '', me = st[u.id] || {};
   const cmd = (text.match(/^\/(\w+)(?:@\w+)?(?:\s+(\w+))?/) || []).slice(1);
   const act = cmd[0] === 'start' ? cmd[1] || 'start' : cmd[0];
-  const who = esc([u.first_name, u.last_name].filter(Boolean).join(' ') || 'без имени') + (u.username ? ' (@' + esc(u.username) + ')' : '');
+  const who = '<a href="tg://user?id=' + u.id + '">' + esc([u.first_name, u.last_name].filter(Boolean).join(' ') || 'без имени') + '</a>' + (u.username ? ' (@' + esc(u.username) + ')' : '');
   const card = (head, body) => say(ADMIN, head + '\nОт: ' + who + ', язык ' + esc(u.language_code || '?') + (me.nick ? '\nНик раньше: <code>' + esc(me.nick) + '</code>' : '') + (body || '') + '\nid:' + u.id, { parse_mode: 'HTML' });
   const how = '\n\nОтветь на это сообщение, и ответ уйдёт человеку.\nОткрыл пробный: ответь «открыл». Получил оплату: ответь «оплатил 1» (число месяцев).';
   if (act === 'trial') return me.trial ? say(m.chat.id, L.had, { reply_markup: kb.buy(L) }) : say(m.chat.id, L.trial);
@@ -130,6 +130,7 @@ async function fromUser(m) {
   await say(m.chat.id, L.question);
 }
 
+const WALLET = /\b(T[1-9A-HJ-NP-Za-km-z]{33}|0x[0-9a-fA-F]{40}|bc1[0-9a-z]{25,62}|[13][1-9A-HJ-NP-Za-km-z]{25,34}|[EU]Q[\w-]{46}|[1-9A-HJ-NP-Za-km-z]{43,44})\b/;
 async function fromTeam(m, botId) {
   const r = m.reply_to_message;
   if (!r || !r.from || r.from.id !== botId) return;
@@ -148,6 +149,7 @@ async function fromTeam(m, botId) {
     st[uid] = { ...me, nick, l, [trial ? 'trial' : 'paid']: end, step: 0 }; saveState();
     return say(ADMIN, 'Записал: ' + (trial ? 'пробный' : 'Pro') + ' до ' + date(end, 'ru') + '. Человеку написал, в срок напомню.', { reply_to_message_id: m.message_id });
   }
+  if (WALLET.test((m.text || '') + ' ' + (m.caption || ''))) return say(ADMIN, 'Не отправил: в сообщении адрес кошелька. Боту такое пересылать нельзя, Telegram может его ограничить. Напиши человеку лично: нажми на его имя в карточке.', { reply_to_message_id: m.message_id });
   try {
     await call('copyMessage', { chat_id: Number(id[1]), from_chat_id: m.chat.id, message_id: m.message_id });
     await say(ADMIN, 'Отправлено ✓', { reply_to_message_id: m.message_id });
