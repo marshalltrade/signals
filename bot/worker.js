@@ -12,7 +12,7 @@ const SEQ = {
     [12, 'Последнее сообщение, дальше не отвлекаю.\n\n7 дней Marshall Signal за тобой, срока у предложения нет. Когда появится время спокойно посмотреть его на своём графике, пришли ник TradingView.\n\nПриложение и бесплатные индикаторы остаются у тебя.', 'The last message, I will not bother you after this.\n\nYour 7 days of Marshall Signal do not expire. When you have time to try it on your chart, send your TradingView username.\n\nThe app and the free indicators stay with you.', ['Открыть приложение', 'Open the app'], '']
   ],
   trial: [
-    [1, 'День второй. Поставил Marshall Signal на график?\n\nСделай одну вещь: поставь оповещение, тогда сигнал сам тебя найдёт. В TradingView нажми на часы «Оповещения», создай новое, в условии выбери Marshall Signal и «Любой вызов функции alert()».\n\nНе получается? Напиши сюда, поможем.', 'Day two. Is Marshall Signal on your chart?\n\nDo one thing: set an alert and the signal will find you. In TradingView open Alerts, create one, choose Marshall Signal and "Any alert() function call".\n\nStuck? Write here, we will help.', ['Как читать сигнал', 'How to read it'], 'signal'],
+    [1, 'Получилось поставить Marshall Signal на график?\n\nНажми кнопку: если да, подскажу следующий шаг. Если нет, сразу поможем.', 'Did you manage to add Marshall Signal to your chart?\n\nTap a button: if yes, I will show the next step. If not, we will help right away.', ['Как читать сигнал', 'How to read it'], 'signal'],
     [2, 'Сегодня про тейки. Самая дорогая ошибка: держать всю позицию до конца и смотреть, как плюс превращается в ноль.\n\nЦена дошла до TP1: закрой часть, стоп перенеси на вход. Остаток пусть идёт к TP2. Тренд сменился раньше: выходи, не спорь с графиком.', 'Today about targets. The most expensive mistake is holding the whole position and watching profit turn into zero.\n\nPrice reached TP1: close a part, move the stop to entry. Let the rest go to TP2. Trend changed earlier: get out.', ['Открыть график', 'Open the chart'], 'chart'],
     [3, 'Один фильтр, который убирает много лишних входов: старший таймфрейм.\n\nПеред сделкой открой 4ч. Сигнал на 15м или 1ч смотрит туда же, куда 4ч? Тогда он спокойнее. Против? Бери меньше или пропусти.\n\nИ не торгуй боковик: там сигналы меняются один за другим.', 'One filter that removes many bad entries: the higher timeframe.\n\nBefore a trade open 4h. If the signal on 15m or 1h points the same way, it is calmer. Against it? Take less or skip.\n\nAnd do not trade a flat market.', ['Куда смотрит 4ч', 'Where 4h points'], ''],
     [4, 'Середина пробного периода. Как тебе Marshall Signal?\n\nНапиши одним сообщением, что торгуешь и на каком таймфрейме. Посмотрим, как настроить его под тебя. Отвечает живой человек.', 'Halfway through the trial. How is Marshall Signal doing?\n\nTell us in one message what you trade and on which timeframe. We will see how to set it up for you. A real person answers.', null, ''],
@@ -38,7 +38,7 @@ const SEQ_AR = {
     ['هذه آخر رسالة، ولن أزعجك بعدها.\n\nأيامك السبعة مع Marshall Signal محفوظة ولا تنتهي صلاحية العرض. عندما يتوفر لديك الوقت، أرسل اسم المستخدم في TradingView.\n\nالتطبيق والمؤشرات المجانية تبقى لك.', 'افتح التطبيق']
   ],
   trial: [
-    ['اليوم الثاني. هل وضعت Marshall Signal على الرسم البياني؟\n\nافعل شيئًا واحدًا: أنشئ تنبيهًا وستصلك الإشارة وحدها. في TradingView افتح Alerts وأنشئ تنبيهًا، واختر Marshall Signal ثم "Any alert() function call".\n\nلم ينجح الأمر؟ اكتب هنا وسنساعدك.', 'كيف تقرأ الإشارة'],
+    ['هل نجحت في وضع Marshall Signal على الرسم البياني؟\n\nاضغط زرًا: إذا نعم سأخبرك بالخطوة التالية، وإذا لا سنساعدك فورًا.', 'كيف تقرأ الإشارة'],
     ['اليوم عن الأهداف. أغلى خطأ هو الاحتفاظ بالصفقة كاملة ومشاهدة الربح يتحول إلى صفر.\n\nوصل السعر إلى TP1: أغلق جزءًا وانقل الوقف إلى سعر الدخول. اترك الباقي يتجه نحو TP2. تغيّر الاتجاه قبل ذلك؟ اخرج.', 'افتح الرسم'],
     ['فلتر واحد يزيل كثيرًا من الصفقات الضعيفة: الإطار الزمني الأكبر.\n\nقبل الصفقة افتح 4h. إذا كانت إشارة 15m أو 1h في الاتجاه نفسه فهي أكثر هدوءًا. عكسه؟ خذ حجمًا أصغر أو تجاوزها.\n\nولا تتداول في السوق العرضي.', 'اتجاه 4h'],
     ['وصلنا إلى منتصف الفترة التجريبية. كيف وجدت Marshall Signal؟\n\nاكتب في رسالة واحدة ماذا تتداول وعلى أي إطار زمني، وسنرى كيف نضبطه لك. يرد عليك شخص حقيقي.', ''],
@@ -86,6 +86,12 @@ const T = {
     nudge: { pick: 'Остановились на выборе срока. Если сомневаешься, начни с месяца: продлить или перейти на год можно в любой момент.\n\nЧто-то смущает? Спроси, отвечу.', nick: 'Остался один шаг: пришли ник TradingView, и передам заявку.\n\nНик видно в TradingView, если нажать на свой профиль.', net: 'Почти всё. Выбери, в какой сети удобно платить, и тебе пришлют кошелёк.', wait: 'Как с оплатой, всё понятно? Если не можешь разобраться с сетью или переводом, напиши сюда, поможем.\n\nУже перевёл? Нажми кнопку.', trial: 'Marshall Signal ждёт тебя, не хватает только ника TradingView. Пришли его одним сообщением, и откроем 7 дней бесплатно.' },
     t: { m: 'месяц, ' + MONTH, y: 'год, ' + YEAR },
     b: { new: 'Только начинаю', self: 'Торгую сам', tool: 'Уже есть свои индикаторы', app: '📈 Открыть рынок', trial: '🎁 7 дней бесплатно', pro: '⭐ Сравнить доступ', ind: '🧩 Пять индикаторов', read: '📘 Как читать сигнал', ch: '📣 Канал с разборами', buy: '⭐ Оформить Pro', m: 'Месяц, ' + MONTH, y: 'Год, ' + YEAR, first: 'Сначала 7 дней бесплатно', other: 'Другая', sent: '✅ Я перевёл', q: 'Задать вопрос', lang: '🌐 English / العربية' },
+    kb: ['🎁 7 дней бесплатно', '⭐ Цены', '💬 Вопрос', '📈 Рынок'],
+    menu: 'Меню теперь всегда внизу 👇',
+    mk: 'Рынок сейчас: BTC, ETH и золото, куда смотрит тренд и где ближайшие уровни.',
+    ins: ['Да, стоит ✅', 'Нет, помогите'],
+    insY: 'Отлично! Теперь поставь оповещение, и сигнал сам тебя найдёт: в TradingView нажми на часы «Оповещения», создай новое, в условии выбери Marshall Signal и «Любой вызов функции alert()».\n\nНачни с 15м или 1ч и смотри, куда идёт 4ч.',
+    insN: 'Сейчас разберёмся, я уже позвал живого человека.\n\nА пока проверь:\n1. Открой график в TradingView и нажми «Индикаторы»\n2. Раздел «По приглашению», там Marshall Signal\n3. Не видно? Обнови страницу и проверь, что вошёл под тем ником, который прислал\n\nНапиши сюда, на каком шаге застрял, или пришли скриншот.',
     langSet: 'Готово, дальше пишу по-русски. Приложение тоже откроется на русском.'
   },
   en: {
@@ -118,6 +124,12 @@ const T = {
     nudge: { pick: 'We stopped at choosing a term. Not sure? Start with a month, you can renew or switch to a year any time.\n\nAny doubts? Ask me.', nick: 'One step left: send your TradingView username and I will pass your request on.', net: 'Almost done. Choose the network for payment and you will get a wallet.', wait: 'Is everything clear with the payment? If the network or transfer is confusing, write here.\n\nAlready paid? Tap the button.', trial: 'Marshall Signal is waiting, only your TradingView username is missing. Send it and we open 7 days free.' },
     t: { m: 'a month, ' + MONTH, y: 'a year, ' + YEAR },
     b: { new: 'Just starting', self: 'I trade myself', tool: 'I have my own indicators', app: '📈 Open the market', trial: '🎁 7 days free', pro: '⭐ Compare plans', ind: '🧩 Five indicators', read: '📘 How to read a signal', ch: '📣 Channel with chart reviews', buy: '⭐ Get Pro', m: 'Month, ' + MONTH, y: 'Year, ' + YEAR, first: 'First 7 days free', other: 'Other', sent: '✅ I have paid', q: 'Ask a question', lang: '🌐 العربية / Русский' },
+    kb: ['🎁 7 days free', '⭐ Prices', '💬 Ask', '📈 Market'],
+    menu: 'The menu is always at the bottom now 👇',
+    mk: 'The market now: BTC, ETH and gold, the trend and the nearest levels.',
+    ins: ['Yes, it works ✅', 'No, help me'],
+    insY: 'Great! Now create an alert and the signal will find you: in TradingView open Alerts, create one, choose Marshall Signal and "Any alert() function call".\n\nStart with 15m or 1h and check where 4h is going.',
+    insN: 'Let us sort it out, I have already called a real person.\n\nMeanwhile check:\n1. Open a chart in TradingView and tap Indicators\n2. Go to Invite-only scripts, Marshall Signal is there\n3. Cannot see it? Refresh the page and check you are logged in with the username you sent\n\nWrite here which step you are stuck on, or send a screenshot.',
     langSet: 'Done, I will write in English from now on. The app opens in English too.'
   },
   ar: {
@@ -150,6 +162,12 @@ const T = {
     nudge: { pick: 'توقفنا عند اختيار المدة. لست متأكدًا؟ ابدأ بشهر، ويمكنك التجديد أو الانتقال إلى السنة في أي وقت.\n\nلديك شك؟ اسألني.', nick: 'بقيت خطوة واحدة: أرسل اسم المستخدم في TradingView وسأنقل طلبك.', net: 'كدنا ننتهي. اختر شبكة الدفع وستصلك المحفظة.', wait: 'هل كل شيء واضح بخصوص الدفع؟ إذا لم تكن الشبكة أو التحويل واضحًا فاكتب هنا.\n\nدفعت بالفعل؟ اضغط الزر.', trial: 'Marshall Signal بانتظارك، ينقصنا فقط اسم المستخدم في TradingView. أرسله ونفتح لك 7 أيام مجانًا.' },
     t: { m: 'شهر، ' + MONTH, y: 'سنة، ' + YEAR },
     b: { new: 'أبدأ الآن', self: 'أتداول بنفسي', tool: 'لدي مؤشراتي الخاصة', app: '📈 افتح السوق', trial: '🎁 7 أيام مجانًا', pro: '⭐ قارن الخطط', ind: '🧩 المؤشرات الخمسة', read: '📘 كيف تقرأ الإشارة', ch: '📣 قناة التحليلات', buy: '⭐ اشترك في Pro', m: 'شهر، ' + MONTH, y: 'سنة، ' + YEAR, first: 'أولًا 7 أيام مجانًا', other: 'شبكة أخرى', sent: '✅ قمت بالتحويل', q: 'اطرح سؤالًا', lang: '🌐 English / Русский' },
+    kb: ['🎁 7 أيام مجانًا', '⭐ الأسعار', '💬 سؤال', '📈 السوق'],
+    menu: 'القائمة الآن دائمًا في الأسفل 👇',
+    mk: 'السوق الآن: BTC وETH والذهب، الاتجاه وأقرب المستويات.',
+    ins: ['نعم، يعمل ✅', 'لا، ساعدوني'],
+    insY: 'ممتاز! أنشئ الآن تنبيهًا وستصلك الإشارة وحدها: في TradingView افتح Alerts وأنشئ تنبيهًا، واختر Marshall Signal ثم "Any alert() function call".\n\nابدأ بـ 15m أو 1h وانظر إلى اتجاه 4h.',
+    insN: 'سنحل الأمر الآن، وقد أبلغت شخصًا حقيقيًا.\n\nفي هذه الأثناء تحقق:\n1. افتح الرسم البياني في TradingView واضغط Indicators\n2. اختر Invite-only scripts وستجد Marshall Signal\n3. لا تراه؟ حدّث الصفحة وتأكد أنك دخلت بالاسم الذي أرسلته\n\nاكتب هنا في أي خطوة توقفت، أو أرسل صورة للشاشة.',
     langSet: 'تم، سأكتب لك بالعربية من الآن. والتطبيق يُفتح بالعربية أيضًا.'
   }
 };
@@ -188,14 +206,15 @@ const date = (t, l) => new Date(t + 7 * HOUR).toLocaleDateString({ ru: 'ru-RU', 
 function findNick(text, asked) {
   const t = text.trim();
   let m = t.match(/tradingview\.com\/u\/([A-Za-z0-9_.-]{2,40})/i); if (m) return m[1];
-  m = t.match(/(?:ник|nick(?:name)?|username)\s*[:\-]?\s*@?([A-Za-z0-9_.-]{3,40})\s*$/i); if (m) return m[1];
+  m = t.match(/(?:ник|nick(?:name)?|username)(?:\s*:\s*|\s+[:\-]?\s*)@?([A-Za-z0-9_.-]{3,40})\s*$/i); if (m) return m[1];
   m = t.match(/^@?([A-Za-z0-9_.-]{3,40})$/);
   return m && (asked || /[0-9_A-Z]/.test(m[1])) && !/^(hi|hello|hey|yes|no|ok|okay|thanks|thank|start|help|trial|price|usdt|trc20|bep20|ton)$/i.test(m[1]) ? m[1] : null;
 }
 const WALLET = /\b(T[1-9A-HJ-NP-Za-km-z]{33}|0x[0-9a-fA-F]{40}|bc1[0-9a-z]{25,62}|[13][1-9A-HJ-NP-Za-km-z]{25,34}|[EU]Q[\w-]{46}|[1-9A-HJ-NP-Za-km-z]{43,44})\b/;
 
-// у человека сразу открывается поле ввода с подсказкой, что писать
-const field = (L, t) => ({ reply_markup: { force_reply: true, input_field_placeholder: t || L.ph } });
+// меню всегда под полем ввода, в самом поле подсказка, что писать
+const field = (L, t) => ({ reply_markup: { keyboard: [[{ text: L.kb[0] }, { text: L.kb[1] }], [{ text: L.kb[2] }, { text: L.kb[3] }]], resize_keyboard: true, is_persistent: true, input_field_placeholder: t || L.ph } });
+const MENU = {}; for (const l in T) T[l].kb.forEach((x, i) => { MENU[x] = ['trial', 'pay', 'question', 'market'][i]; });
 
 class Bot {
   constructor(env, now) { this.env = env; this.now = now || Date.now(); this.api = (env.TG_API || 'https://api.telegram.org') + '/bot' + env.TELEGRAM_BOT_TOKEN + '/'; }
@@ -213,7 +232,7 @@ class Bot {
 
   card(u, p, head, extra, kind) {
     const who = '<a href="tg://user?id=' + u.id + '">' + esc([u.first_name, u.last_name].filter(Boolean).join(' ') || 'без имени') + '</a>' + (u.username ? ' (@' + esc(u.username) + ')' : '');
-    const info = [p.nick && 'Ник TradingView: <code>' + esc(p.nick) + '</code>', p.want && 'Срок: ' + T.ru.t[p.want], p.net && 'Сеть: ' + (/^USDT/.test(p.net) ? esc(p.net) : 'другая, обсудить лично'), p.src && 'Пришёл из: ' + p.src, p.who && 'О себе: ' + T.ru.b[p.who].toLowerCase(), p.trial && 'Пробный: ' + (p.trial > this.now ? 'до ' : 'был, закончился ') + date(p.trial, 'ru'), p.paid && 'Pro: ' + (p.paid > this.now ? 'до ' : 'закончился ') + date(p.paid, 'ru')].filter(Boolean);
+    const info = [p.nick && 'Ник TradingView: <code>' + esc(p.nick) + '</code>', p.want && 'Срок: ' + T.ru.t[p.want], p.net && 'Сеть: ' + (/^USDT/.test(p.net) ? esc(p.net) : 'другая, обсудить лично'), p.inst && 'Индикатор поставил: ' + p.inst, p.src && 'Пришёл из: ' + p.src, p.who && 'О себе: ' + T.ru.b[p.who].toLowerCase(), p.trial && 'Пробный: ' + (p.trial > this.now ? 'до ' : 'был, закончился ') + date(p.trial, 'ru'), p.paid && 'Pro: ' + (p.paid > this.now ? 'до ' : 'закончился ') + date(p.paid, 'ru')].filter(Boolean);
     const btn = kind === 'trial' ? [[cb('✅ Доступ открыл, 7 дней', 'a:trial:7:' + u.id)], [cb('3 дня', 'a:trial:3:' + u.id), cb('Оплатил месяц', 'a:paid:1:' + u.id)]] : kind === 'pay' ? [[cb('💰 Оплатил месяц', 'a:paid:1:' + u.id), cb('💰 Оплатил год', 'a:paid:12:' + u.id)]] : null;
     return this.say(ADMIN, head + '\nОт: ' + who + ', язык ' + ({ en: 'английский', ar: 'арабский' }[p.l] || 'русский') + ' (Telegram: ' + esc(u.language_code || '?') + ')' + (info.length ? '\n' + info.join('\n') : '') + (extra || '') + '\n\nОтветь на это сообщение, и ответ уйдёт человеку.\nid:' + u.id, { parse_mode: 'HTML', ...(btn ? { reply_markup: { inline_keyboard: btn } } : {}) });
   }
@@ -222,7 +241,7 @@ class Bot {
   async action(u, chat, act, p) {
     const sw = act.match(/^lang:(ru|en|ar)$/);
     if (sw) { p.lang = p.l = sw[1]; await this.put(u.id, p); const N = T[p.l]; const fresh = p.ask || p.step === 'start' && !p.hi; p.hi = 1; delete p.ask; await this.put(u.id, p);
-      if (!fresh) await this.say(chat, N.langSet); return !fresh && p.step && p.step !== 'start' ? null : this.say(chat, N.hello(u.first_name), K.hello(N)); }
+      await this.say(chat, fresh ? N.menu : N.langSet, field(N, N.qph)); return !fresh && p.step && p.step !== 'start' ? null : this.say(chat, N.hello(u.first_name), K.hello(N)); }
     const ask = text => this.say(chat, text, rows([cb('English', 'lang:en'), cb('العربية', 'lang:ar')], [cb('Русский', 'lang:ru')]));
     if (act === 'lang' || act === 'language') return ask('Language / اللغة / Язык');
     const L = T[p.l], go = s => { p.step = s; p.stepAt = this.now; p.nudged = 0; };
@@ -233,7 +252,7 @@ class Bot {
       await this.put(u.id, p);
       // новый человек сначала выбирает язык, дальше всё на нём
       if (!p.lang) return ask('Marshall Trade 👋\n\nChoose your language\nاختر لغتك\nВыбери язык');
-      p.hi = 1; await this.put(u.id, p); return this.say(chat, L.hello(u.first_name), K.hello(L));
+      p.hi = 1; await this.put(u.id, p); await this.say(chat, L.menu, field(L, L.qph)); return this.say(chat, L.hello(u.first_name), K.hello(L));
     }
     if (act.startsWith('hi:')) { const w = act.slice(3); if (!L.hi[w]) return; p.who = w; await this.put(u.id, p); return this.say(chat, L.hi[w], K[w](L)); }
     if (act === 'trial') {
@@ -256,6 +275,13 @@ class Bot {
       return this.say(chat, L.done(L.t[p.want], p.nick, p.net), K.sent(L));
     }
     if (act === 'sent') { p.step = 'check'; p.stepAt = this.now; await this.put(u.id, p); await this.card(u, p, '💰 Говорит, что перевёл. Проверь поступление в кошельке', '\n\nСначала деньги в кошельке, потом доступ.', 'pay'); return this.say(chat, L.paidClaim); }
+    if (act === 'market') return this.say(chat, L.mk, rows([web(L.b.app)], [web(L.b.ind, 'ind')]));
+    if (act === 'inst:yes') { p.inst = 'да'; await this.put(u.id, p); return this.say(chat, L.insY, rows([web(L.b.read, 'signal')])); }
+    if (act === 'inst:no') {
+      const twice = p.inst === 'нет'; p.inst = 'нет'; await this.put(u.id, p);
+      if (!twice) await this.card(u, p, '🆘 Не получилось поставить индикатор. Напиши первым, пока человек не ушёл');
+      return this.say(chat, L.insN, field(L, L.qph));
+    }
     if (act === 'stop') { p.mute = true; await this.put(u.id, p); return this.say(chat, L.stop); }
     if (act === 'q' || act === 'question' || act === 'paysupport') return this.say(chat, L.ask, field(L, L.qph));
     return this.action(u, chat, 'start', p);
@@ -273,6 +299,7 @@ class Bot {
       if (a[1] === 'tv') p.src = 'TradingView'; // ссылка из профиля: t.me/MarshallTradeBot?start=tv
       return this.action(u, m.chat.id, a[1] || 'start', p);
     }
+    if (MENU[text]) return this.action(u, m.chat.id, MENU[text], p);
     const nick = text && findNick(text, p.step === 'trial' || p.step === 'nick');
     if (nick) {
       const buys = p.want && ['nick', 'net', 'wait'].includes(p.step); p.nick = nick;
@@ -345,6 +372,8 @@ class Bot {
   // ---- по расписанию: напоминания, подсказки и мягкие касания, если человек остановился на полпути ----
   track(p) {
     if (p.paid) return p.paid > this.now && p.paidAt ? ['paid', p.paidAt] : null;
+    // идёт пробный: сначала установка и подсказки, про оплату только если спросил её уже после старта
+    if (p.trialAt && p.trial > this.now && (!(p.sq || {}).trial || !(p.payAt > p.trialAt))) return ['trial', p.trialAt];
     if (p.payAt && ((p.sq || {}).pay || 0) < SEQ.pay.length) return ['pay', p.payAt];
     if (p.trial) return p.trialAt ? ['trial', p.trialAt] : null;
     return p.lead && !p.nick && !p.payAt ? ['lead', p.lead] : null;
@@ -376,7 +405,7 @@ class Bot {
               if (i < q.length && days >= q[i][0]) {
                 const [, ru, en, btn, where] = q[i], A = p.l === 'ar' && SEQ_AR[t[0]][i], e = p.l === 'en' ? 1 : 0, name = btn && (A ? A[1] : btn[e]), b = btn && (where.startsWith('bot:') ? cb(name, where.slice(4)) : web(name, where));
                 p.sq = { ...p.sq, [t[0]]: i + 1 }; p.lastN = now; sent++;
-                await this.say(uid, (A ? A[0] : e ? en : ru) + (t[0] === 'paid' ? '' : A ? '\n\nلإيقاف الرسائل: /stop' : e ? '\n\nStop messages: /stop' : '\n\nНе присылать: /stop'), b ? rows([b]) : {});
+                await this.say(uid, (A ? A[0] : e ? en : ru) + (t[0] === 'paid' ? '' : A ? '\n\nلإيقاف الرسائل: /stop' : e ? '\n\nStop messages: /stop' : '\n\nНе присылать: /stop'), t[0] === 'trial' && i === 0 ? rows([cb(L.ins[0], 'inst:yes'), cb(L.ins[1], 'inst:no')]) : b ? rows([b]) : {});
               }
             }
           }
