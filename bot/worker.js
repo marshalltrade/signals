@@ -211,14 +211,15 @@ class Bot {
   // Шаг воронки: start, trial (ждём ник), pick (выбирает срок), nick (ник для Pro), net (сеть), wait (ждём оплату)
   async action(u, chat, act, p) {
     const sw = act.match(/^lang:(ru|en|ar)$/);
-    if (sw) { p.lang = p.l = sw[1]; await this.put(u.id, p); const N = T[p.l]; const fresh = p.step === 'start' && !p.hi; p.hi = 1; await this.put(u.id, p);
-      if (!fresh) await this.say(chat, N.langSet); return p.step && p.step !== 'start' ? null : this.say(chat, N.hello(u.first_name), K.hello(N)); }
+    if (sw) { p.lang = p.l = sw[1]; await this.put(u.id, p); const N = T[p.l]; const fresh = p.ask || p.step === 'start' && !p.hi; p.hi = 1; delete p.ask; await this.put(u.id, p);
+      if (!fresh) await this.say(chat, N.langSet); return !fresh && p.step && p.step !== 'start' ? null : this.say(chat, N.hello(u.first_name), K.hello(N)); }
     const ask = text => this.say(chat, text, rows([cb('English', 'lang:en'), cb('العربية', 'lang:ar')], [cb('Русский', 'lang:ru')]));
     if (act === 'lang' || act === 'language') return ask('Language / اللغة / Язык');
     const L = T[p.l], go = s => { p.step = s; p.stepAt = this.now; p.nudged = 0; };
     const active = p.paid > this.now;
     if (act === 'start') {
       if (!p.step) go('start');
+      if (!p.lang) p.ask = 1;
       await this.put(u.id, p);
       // новый человек сначала выбирает язык, дальше всё на нём
       if (!p.lang) return ask('Marshall Trade 👋\n\nChoose your language\nاختر لغتك\nВыбери язык');
