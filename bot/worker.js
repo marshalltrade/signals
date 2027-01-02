@@ -15,8 +15,8 @@ const SEQ = {
     [1, 'Получилось поставить Marshall Signal на график?\n\nНажми кнопку: если да, подскажу следующий шаг. Если нет, сразу поможем.', 'Did you manage to add Marshall Signal to your chart?\n\nTap a button: if yes, I will show the next step. If not, we will help right away.', ['Как читать сигнал', 'How to read it'], 'signal'],
     [2, 'Сегодня про тейки. Самая дорогая ошибка: держать всю позицию до конца и смотреть, как плюс превращается в ноль.\n\nЦена дошла до TP1: закрой часть, стоп перенеси на вход. Остаток пусть идёт к TP2. Тренд сменился раньше: выходи, не спорь с графиком.', 'Today about targets. The most expensive mistake is holding the whole position and watching profit turn into zero.\n\nPrice reached TP1: close a part, move the stop to entry. Let the rest go to TP2. Trend changed earlier: get out.', ['Открыть график', 'Open the chart'], 'chart'],
     [3, 'Один фильтр, который убирает много лишних входов: старший таймфрейм.\n\nПеред сделкой открой 4ч. Сигнал на 15м или 1ч смотрит туда же, куда 4ч? Тогда он спокойнее. Против? Бери меньше или пропусти.\n\nИ не торгуй боковик: там сигналы меняются один за другим.', 'One filter that removes many bad entries: the higher timeframe.\n\nBefore a trade open 4h. If the signal on 15m or 1h points the same way, it is calmer. Against it? Take less or skip.\n\nAnd do not trade a flat market.', ['Куда смотрит 4ч', 'Where 4h points'], ''],
-    [4, 'Середина пробного периода. Как тебе Marshall Signal?\n\nНапиши одним сообщением, что торгуешь и на каком таймфрейме. Посмотрим, как настроить его под тебя. Отвечает живой человек.', 'Halfway through the trial. How is Marshall Signal doing?\n\nTell us in one message what you trade and on which timeframe. We will see how to set it up for you. A real person answers.', null, ''],
-    [10, 'Три дня без Marshall Signal. Если на графике его не хватает, доступ вернётся на тот же ник, как только оформишь Pro.\n\nА если не подошёл, напиши почему. Одной строки достаточно.', 'Three days without Marshall Signal. If you miss it on the chart, access comes back to the same username.\n\nIf it was not for you, tell us why. One line is enough.', ['Оформить Pro', 'Get Pro'], 'bot:pay'],
+    [4, 'Середина пробного периода. Как тебе Marshall Signal?\n\nОдно нажатие, и мы поймём, чем помочь.', 'Halfway through the trial. How do you like Marshall Signal?\n\nOne tap and we will know how to help.', null, ''],
+    [10, 'Три дня без Marshall Signal. Ты не стал продолжать, и нам важно понять почему.\n\nЧто остановило?', 'Three days without Marshall Signal. You decided not to continue, and we want to understand why.\n\nWhat stopped you?', ['Оформить Pro', 'Get Pro'], 'bot:pay'],
     [21, 'Последнее сообщение от меня. Место под твоим ником свободно, вернуться можно в любой момент.\n\nПриложение работает как раньше: рынок, график и калькулятор открыты.', 'The last message from me. You can come back any time with the same username.\n\nThe app works as before: market, chart and calculator are open.', ['Сравнить доступ', 'Compare plans'], 'pro']
   ],
   pay: [
@@ -41,8 +41,8 @@ const SEQ_AR = {
     ['هل نجحت في وضع Marshall Signal على الرسم البياني؟\n\nاضغط زرًا: إذا نعم سأخبرك بالخطوة التالية، وإذا لا سنساعدك فورًا.', 'كيف تقرأ الإشارة'],
     ['اليوم عن الأهداف. أغلى خطأ هو الاحتفاظ بالصفقة كاملة ومشاهدة الربح يتحول إلى صفر.\n\nوصل السعر إلى TP1: أغلق جزءًا وانقل الوقف إلى سعر الدخول. اترك الباقي يتجه نحو TP2. تغيّر الاتجاه قبل ذلك؟ اخرج.', 'افتح الرسم'],
     ['فلتر واحد يزيل كثيرًا من الصفقات الضعيفة: الإطار الزمني الأكبر.\n\nقبل الصفقة افتح 4h. إذا كانت إشارة 15m أو 1h في الاتجاه نفسه فهي أكثر هدوءًا. عكسه؟ خذ حجمًا أصغر أو تجاوزها.\n\nولا تتداول في السوق العرضي.', 'اتجاه 4h'],
-    ['وصلنا إلى منتصف الفترة التجريبية. كيف وجدت Marshall Signal؟\n\nاكتب في رسالة واحدة ماذا تتداول وعلى أي إطار زمني، وسنرى كيف نضبطه لك. يرد عليك شخص حقيقي.', ''],
-    ['ثلاثة أيام بدون Marshall Signal. إذا كنت تفتقده على الرسم، يعود الوصول إلى اسم المستخدم نفسه بعد الاشتراك في Pro.\n\nوإذا لم يناسبك، أخبرنا لماذا. سطر واحد يكفي.', 'اشترك في Pro'],
+    ['وصلنا إلى منتصف الفترة التجريبية. كيف وجدت Marshall Signal؟\n\nضغطة واحدة ونعرف كيف نساعدك.', ''],
+    ['ثلاثة أيام بدون Marshall Signal. قررت عدم المتابعة، ويهمنا أن نفهم السبب.\n\nما الذي أوقفك؟', 'اشترك في Pro'],
     ['هذه آخر رسالة مني. يمكنك العودة في أي وقت باسم المستخدم نفسه.\n\nالتطبيق يعمل كما كان: السوق والرسم والحاسبة متاحة لك.', 'قارن الخطط']
   ],
   pay: [
@@ -92,6 +92,17 @@ const T = {
     ins: ['Да, стоит ✅', 'Нет, помогите'],
     insY: 'Отлично! Теперь поставь оповещение, и сигнал сам тебя найдёт: в TradingView нажми на часы «Оповещения», создай новое, в условии выбери Marshall Signal и «Любой вызов функции alert()».\n\nНачни с 15м или 1ч и смотри, куда идёт 4ч.',
     insN: 'Сейчас разберёмся, я уже позвал живого человека.\n\nА пока проверь:\n1. Открой график в TradingView и нажми «Индикаторы»\n2. Раздел «По приглашению», там Marshall Signal\n3. Не видно? Обнови страницу и проверь, что вошёл под тем ником, который прислал\n\nНапиши сюда, на каком шаге застрял, или пришли скриншот.',
+    mid: { like: 'Нравится 👍', unclear: 'Не понял, как работать', no: 'Не подошёл' },
+    why: { price: 'Дорого', unclear: 'Не разобрался', few: 'Мало сделок', other: 'Другое' },
+    midA: {
+      like: 'Рады! Чтобы выжать из оставшихся дней больше, напиши, что торгуешь и на каком таймфрейме. Подскажем, как настроить под тебя.',
+      unclear: 'Понял, разберём. Я позвал живого человека.\n\nНапиши, на чём застрял: вход, стоп, тейки или оповещения. Можно прислать скриншот графика.',
+      no: 'Спасибо, что честно. Что именно не подошло: монета, таймфрейм, сами сигналы? Напиши пару слов, прочитает живой человек. Возможно, тебе ближе другой индикатор из пяти.' },
+    whyA: {
+      price: 'Понимаю. Если брать на год, выходит $82.5 в месяц вместо $150. Не время? Приложение и бесплатные индикаторы остаются у тебя, пользуйся.',
+      unclear: 'Это поправимо. Я позвал живого человека, он напишет тебе сюда.\n\nРасскажи, что было непонятно, можно со скриншотом.',
+      few: 'Бывает: Marshall Signal ждёт смены тренда, и на одной монете сигналы редкие. Если вернёшься, поставь оповещения сразу на несколько монет или возьми таймфрейм ниже, например 15м. Там сигналов больше, но и ложных тоже.\n\nНапиши, что торговал и на каком таймфрейме, посмотрим.',
+      other: 'Напиши, что остановило. Одной строки достаточно, прочитает живой человек.' },
     langSet: 'Готово, дальше пишу по-русски. Приложение тоже откроется на русском.'
   },
   en: {
@@ -130,6 +141,17 @@ const T = {
     ins: ['Yes, it works ✅', 'No, help me'],
     insY: 'Great! Now create an alert and the signal will find you: in TradingView open Alerts, create one, choose Marshall Signal and "Any alert() function call".\n\nStart with 15m or 1h and check where 4h is going.',
     insN: 'Let us sort it out, I have already called a real person.\n\nMeanwhile check:\n1. Open a chart in TradingView and tap Indicators\n2. Go to Invite-only scripts, Marshall Signal is there\n3. Cannot see it? Refresh the page and check you are logged in with the username you sent\n\nWrite here which step you are stuck on, or send a screenshot.',
+    mid: { like: 'I like it 👍', unclear: 'Not sure how to use it', no: 'Not for me' },
+    why: { price: 'Too expensive', unclear: 'Did not figure it out', few: 'Too few trades', other: 'Something else' },
+    midA: {
+      like: 'Glad to hear it! To get more from the days left, tell us what you trade and on which timeframe. We will suggest how to set it up for you.',
+      unclear: 'Got it, we will sort it out. I have called a real person.\n\nTell us where you are stuck: entry, stop, targets or alerts. A screenshot of the chart helps.',
+      no: 'Thanks for being honest. What did not fit: the coin, the timeframe, the signals themselves? Write a few words, a real person will read them. Another of the five indicators may suit you better.' },
+    whyA: {
+      price: 'I understand. On the yearly plan it comes to $82.5 a month instead of $150. Not the right time? The app and the free indicators stay with you.',
+      unclear: 'That can be fixed. I have called a real person who will write to you here.\n\nTell us what was unclear, a screenshot helps.',
+      few: 'It happens: Marshall Signal waits for a trend change, so signals on a single coin are rare. If you come back, set alerts on several coins or take a lower timeframe, for example 15m. It gives more signals, and more false ones too.\n\nTell us what you traded and on which timeframe, we will take a look.',
+      other: 'Tell us what stopped you. One line is enough, a real person will read it.' },
     langSet: 'Done, I will write in English from now on. The app opens in English too.'
   },
   ar: {
@@ -168,6 +190,17 @@ const T = {
     ins: ['نعم، يعمل ✅', 'لا، ساعدوني'],
     insY: 'ممتاز! أنشئ الآن تنبيهًا وستصلك الإشارة وحدها: في TradingView افتح Alerts وأنشئ تنبيهًا، واختر Marshall Signal ثم "Any alert() function call".\n\nابدأ بـ 15m أو 1h وانظر إلى اتجاه 4h.',
     insN: 'سنحل الأمر الآن، وقد أبلغت شخصًا حقيقيًا.\n\nفي هذه الأثناء تحقق:\n1. افتح الرسم البياني في TradingView واضغط Indicators\n2. اختر Invite-only scripts وستجد Marshall Signal\n3. لا تراه؟ حدّث الصفحة وتأكد أنك دخلت بالاسم الذي أرسلته\n\nاكتب هنا في أي خطوة توقفت، أو أرسل صورة للشاشة.',
+    mid: { like: 'أعجبني 👍', unclear: 'لم أفهم طريقة العمل', no: 'لم يناسبني' },
+    why: { price: 'السعر مرتفع', unclear: 'لم أفهمه', few: 'الصفقات قليلة', other: 'سبب آخر' },
+    midA: {
+      like: 'يسعدنا ذلك! لتستفيد أكثر من الأيام المتبقية، اكتب ماذا تتداول وعلى أي إطار زمني، وسنقترح عليك الضبط المناسب.',
+      unclear: 'فهمت، سنحل الأمر. لقد أبلغت شخصًا حقيقيًا.\n\nاكتب أين توقفت: الدخول أو الوقف أو الأهداف أو التنبيهات. يمكنك إرسال صورة للرسم البياني.',
+      no: 'شكرًا على صراحتك. ما الذي لم يناسبك: العملة أم الإطار الزمني أم الإشارات نفسها؟ اكتب بضع كلمات وسيقرؤها شخص حقيقي. ربما يناسبك مؤشر آخر من الخمسة.' },
+    whyA: {
+      price: 'أفهمك. في الاشتراك السنوي يصبح السعر $82.5 في الشهر بدلًا من $150. ليس الوقت المناسب؟ التطبيق والمؤشرات المجانية تبقى لك.',
+      unclear: 'يمكن حل ذلك. لقد أبلغت شخصًا حقيقيًا وسيكتب لك هنا.\n\nأخبرنا ما الذي لم يكن واضحًا، ويمكنك إرسال صورة.',
+      few: 'هذا يحدث: ينتظر Marshall Signal تغيّر الاتجاه، لذلك تكون الإشارات على عملة واحدة نادرة. إذا عدت، أضف تنبيهات لعدة عملات أو اختر إطارًا أصغر مثل 15m، ففيه إشارات أكثر، وإشارات خاطئة أكثر أيضًا.\n\nاكتب ماذا تداولت وعلى أي إطار زمني وسننظر في الأمر.',
+      other: 'اكتب ما الذي أوقفك. سطر واحد يكفي وسيقرؤه شخص حقيقي.' },
     langSet: 'تم، سأكتب لك بالعربية من الآن. والتطبيق يُفتح بالعربية أيضًا.'
   }
 };
@@ -232,7 +265,7 @@ class Bot {
 
   card(u, p, head, extra, kind) {
     const who = '<a href="tg://user?id=' + u.id + '">' + esc([u.first_name, u.last_name].filter(Boolean).join(' ') || 'без имени') + '</a>' + (u.username ? ' (@' + esc(u.username) + ')' : '');
-    const info = [p.nick && 'Ник TradingView: <code>' + esc(p.nick) + '</code>', p.want && 'Срок: ' + T.ru.t[p.want], p.net && 'Сеть: ' + (/^USDT/.test(p.net) ? esc(p.net) : 'другая, обсудить лично'), p.inst && 'Индикатор поставил: ' + p.inst, p.src && 'Пришёл из: ' + p.src, p.who && 'О себе: ' + T.ru.b[p.who].toLowerCase(), p.trial && 'Пробный: ' + (p.trial > this.now ? 'до ' : 'был, закончился ') + date(p.trial, 'ru'), p.paid && 'Pro: ' + (p.paid > this.now ? 'до ' : 'закончился ') + date(p.paid, 'ru')].filter(Boolean);
+    const info = [p.nick && 'Ник TradingView: <code>' + esc(p.nick) + '</code>', p.want && 'Срок: ' + T.ru.t[p.want], p.net && 'Сеть: ' + (/^USDT/.test(p.net) ? esc(p.net) : 'другая, обсудить лично'), p.inst && 'Индикатор поставил: ' + p.inst, p.mood && 'Середина пробного: ' + T.ru.mid[p.mood].toLowerCase(), p.why && 'Не купил: ' + T.ru.why[p.why].toLowerCase(), p.src && 'Пришёл из: ' + p.src, p.who && 'О себе: ' + T.ru.b[p.who].toLowerCase(), p.trial && 'Пробный: ' + (p.trial > this.now ? 'до ' : 'был, закончился ') + date(p.trial, 'ru'), p.paid && 'Pro: ' + (p.paid > this.now ? 'до ' : 'закончился ') + date(p.paid, 'ru')].filter(Boolean);
     const btn = kind === 'trial' ? [[cb('✅ Доступ открыл, 7 дней', 'a:trial:7:' + u.id)], [cb('3 дня', 'a:trial:3:' + u.id), cb('Оплатил месяц', 'a:paid:1:' + u.id)]] : kind === 'pay' ? [[cb('💰 Оплатил месяц', 'a:paid:1:' + u.id), cb('💰 Оплатил год', 'a:paid:12:' + u.id)]] : null;
     return this.say(ADMIN, head + '\nОт: ' + who + ', язык ' + ({ en: 'английский', ar: 'арабский' }[p.l] || 'русский') + ' (Telegram: ' + esc(u.language_code || '?') + ')' + (info.length ? '\n' + info.join('\n') : '') + (extra || '') + '\n\nОтветь на это сообщение, и ответ уйдёт человеку.\nid:' + u.id, { parse_mode: 'HTML', ...(btn ? { reply_markup: { inline_keyboard: btn } } : {}) });
   }
@@ -281,6 +314,14 @@ class Bot {
       const twice = p.inst === 'нет'; p.inst = 'нет'; await this.put(u.id, p);
       if (!twice) await this.card(u, p, '🆘 Не получилось поставить индикатор. Напиши первым, пока человек не ушёл');
       return this.say(chat, L.insN, field(L, L.qph));
+    }
+    // два коротких опроса: в середине пробного и через три дня после него
+    const poll = act.match(/^(mid|why):(\w+)$/);
+    if (poll) {
+      const [, k, v] = poll, f = k === 'mid' ? 'mood' : 'why'; if (!Object.hasOwn(T.ru[k], v)) return;
+      const again = p[f] === v; p[f] = v; await this.put(u.id, p);
+      if (!again) await this.card(u, p, (k === 'mid' ? (v === 'like' ? '👍' : '🆘') + ' Середина пробного: ' : '📉 Не купил: ') + T.ru[k][v].replace(' 👍', '').toLowerCase() + (v === 'like' ? '' : '. Напиши ему'));
+      return this.say(chat, L[k + 'A'][v], v === 'price' ? K.buy(L) : v === 'no' ? rows([web(L.b.ind, 'ind')]) : field(L, L.qph));
     }
     if (act === 'stop') { p.mute = true; await this.put(u.id, p); return this.say(chat, L.stop); }
     if (act === 'q' || act === 'question' || act === 'paysupport') return this.say(chat, L.ask, field(L, L.qph));
@@ -405,7 +446,9 @@ class Bot {
               if (i < q.length && days >= q[i][0]) {
                 const [, ru, en, btn, where] = q[i], A = p.l === 'ar' && SEQ_AR[t[0]][i], e = p.l === 'en' ? 1 : 0, name = btn && (A ? A[1] : btn[e]), b = btn && (where.startsWith('bot:') ? cb(name, where.slice(4)) : web(name, where));
                 p.sq = { ...p.sq, [t[0]]: i + 1 }; p.lastN = now; sent++;
-                await this.say(uid, (A ? A[0] : e ? en : ru) + (t[0] === 'paid' ? '' : A ? '\n\nلإيقاف الرسائل: /stop' : e ? '\n\nStop messages: /stop' : '\n\nНе присылать: /stop'), t[0] === 'trial' && i === 0 ? rows([cb(L.ins[0], 'inst:yes'), cb(L.ins[1], 'inst:no')]) : b ? rows([b]) : {});
+                await this.say(uid, (A ? A[0] : e ? en : ru) + (t[0] === 'paid' ? '' : A ? '\n\nلإيقاف الرسائل: /stop' : e ? '\n\nStop messages: /stop' : '\n\nНе присылать: /stop'), t[0] === 'trial' && i === 0 ? rows([cb(L.ins[0], 'inst:yes'), cb(L.ins[1], 'inst:no')])
+                  : t[0] === 'trial' && i === 3 ? rows(...Object.keys(L.mid).map(x => [cb(L.mid[x], 'mid:' + x)]))
+                  : t[0] === 'trial' && i === 4 ? rows([cb(L.why.price, 'why:price'), cb(L.why.unclear, 'why:unclear')], [cb(L.why.few, 'why:few'), cb(L.why.other, 'why:other')], [cb(L.b.buy, 'pay')]) : b ? rows([b]) : {});
               }
             }
           }
