@@ -83,7 +83,7 @@ const T = {
     human: 'Передал твоё сообщение живому человеку, ответ придёт сюда.\n\nПока ждёшь, можно посмотреть рынок или примеры.',
     nudge: { pick: 'Остановились на выборе срока. Если сомневаешься, начни с месяца: продлить или перейти на год можно в любой момент.\n\nЧто-то смущает? Спроси, отвечу.', nick: 'Остался один шаг: пришли ник TradingView, и передам заявку.\n\nНик видно в TradingView, если нажать на свой профиль.', net: 'Почти всё. Выбери, в какой сети удобно платить, и тебе пришлют кошелёк.', wait: 'Как с оплатой, всё понятно? Если не можешь разобраться с сетью или переводом, напиши сюда, поможем.\n\nУже перевёл? Нажми кнопку.', trial: 'Marshall Signal ждёт тебя, не хватает только ника TradingView. Пришли его одним сообщением, и откроем 7 дней бесплатно.' },
     t: { m: 'месяц, ' + MONTH, y: 'год, ' + YEAR },
-    b: { new: 'Только начинаю', self: 'Торгую сам', tool: 'Уже есть свои индикаторы', app: '📈 Открыть рынок', trial: '🎁 7 дней бесплатно', pro: '⭐ Сравнить доступ', ind: '🧩 Пять индикаторов', read: '📘 Как читать сигнал', ch: '📣 Канал', buy: '⭐ Оформить Pro', m: 'Месяц, ' + MONTH, y: 'Год, ' + YEAR, first: 'Сначала 7 дней бесплатно', other: 'Другая', sent: '✅ Я перевёл', q: 'Задать вопрос', lang: '🌐 English / العربية' },
+    b: { new: 'Только начинаю', self: 'Торгую сам', tool: 'Уже есть свои индикаторы', app: '📈 Открыть рынок', trial: '🎁 7 дней бесплатно', pro: '⭐ Сравнить доступ', ind: '🧩 Пять индикаторов', read: '📘 Как читать сигнал', ch: '📣 Канал с разборами', buy: '⭐ Оформить Pro', m: 'Месяц, ' + MONTH, y: 'Год, ' + YEAR, first: 'Сначала 7 дней бесплатно', other: 'Другая', sent: '✅ Я перевёл', q: 'Задать вопрос', lang: '🌐 English / العربية' },
     langSet: 'Готово, дальше пишу по-русски. Приложение тоже откроется на русском.'
   },
   en: {
@@ -113,7 +113,7 @@ const T = {
     human: 'Passed your message to a real person, the answer will come here.',
     nudge: { pick: 'We stopped at choosing a term. Not sure? Start with a month, you can renew or switch to a year any time.\n\nAny doubts? Ask me.', nick: 'One step left: send your TradingView username and I will pass your request on.', net: 'Almost done. Choose the network for payment and you will get a wallet.', wait: 'Is everything clear with the payment? If the network or transfer is confusing, write here.\n\nAlready paid? Tap the button.', trial: 'Marshall Signal is waiting, only your TradingView username is missing. Send it and we open 7 days free.' },
     t: { m: 'a month, ' + MONTH, y: 'a year, ' + YEAR },
-    b: { new: 'Just starting', self: 'I trade myself', tool: 'I have my own indicators', app: '📈 Open the market', trial: '🎁 7 days free', pro: '⭐ Compare plans', ind: '🧩 Five indicators', read: '📘 How to read a signal', ch: '📣 Channel', buy: '⭐ Get Pro', m: 'Month, ' + MONTH, y: 'Year, ' + YEAR, first: 'First 7 days free', other: 'Other', sent: '✅ I have paid', q: 'Ask a question', lang: '🌐 العربية / Русский' },
+    b: { new: 'Just starting', self: 'I trade myself', tool: 'I have my own indicators', app: '📈 Open the market', trial: '🎁 7 days free', pro: '⭐ Compare plans', ind: '🧩 Five indicators', read: '📘 How to read a signal', ch: '📣 Channel with chart reviews', buy: '⭐ Get Pro', m: 'Month, ' + MONTH, y: 'Year, ' + YEAR, first: 'First 7 days free', other: 'Other', sent: '✅ I have paid', q: 'Ask a question', lang: '🌐 العربية / Русский' },
     langSet: 'Done, I will write in English from now on. The app opens in English too.'
   },
   ar: {
@@ -143,7 +143,7 @@ const T = {
     human: 'نقلت رسالتك إلى شخص حقيقي، وسيصلك الرد هنا.',
     nudge: { pick: 'توقفنا عند اختيار المدة. لست متأكدًا؟ ابدأ بشهر، ويمكنك التجديد أو الانتقال إلى السنة في أي وقت.\n\nلديك شك؟ اسألني.', nick: 'بقيت خطوة واحدة: أرسل اسم المستخدم في TradingView وسأنقل طلبك.', net: 'كدنا ننتهي. اختر شبكة الدفع وستصلك المحفظة.', wait: 'هل كل شيء واضح بخصوص الدفع؟ إذا لم تكن الشبكة أو التحويل واضحًا فاكتب هنا.\n\nدفعت بالفعل؟ اضغط الزر.', trial: 'Marshall Signal بانتظارك، ينقصنا فقط اسم المستخدم في TradingView. أرسله ونفتح لك 7 أيام مجانًا.' },
     t: { m: 'شهر، ' + MONTH, y: 'سنة، ' + YEAR },
-    b: { new: 'أبدأ الآن', self: 'أتداول بنفسي', tool: 'لدي مؤشراتي الخاصة', app: '📈 افتح السوق', trial: '🎁 7 أيام مجانًا', pro: '⭐ قارن الخطط', ind: '🧩 المؤشرات الخمسة', read: '📘 كيف تقرأ الإشارة', ch: '📣 القناة', buy: '⭐ اشترك في Pro', m: 'شهر، ' + MONTH, y: 'سنة، ' + YEAR, first: 'أولًا 7 أيام مجانًا', other: 'شبكة أخرى', sent: '✅ قمت بالتحويل', q: 'اطرح سؤالًا', lang: '🌐 English / Русский' },
+    b: { new: 'أبدأ الآن', self: 'أتداول بنفسي', tool: 'لدي مؤشراتي الخاصة', app: '📈 افتح السوق', trial: '🎁 7 أيام مجانًا', pro: '⭐ قارن الخطط', ind: '🧩 المؤشرات الخمسة', read: '📘 كيف تقرأ الإشارة', ch: '📣 قناة التحليلات', buy: '⭐ اشترك في Pro', m: 'شهر، ' + MONTH, y: 'سنة، ' + YEAR, first: 'أولًا 7 أيام مجانًا', other: 'شبكة أخرى', sent: '✅ قمت بالتحويل', q: 'اطرح سؤالًا', lang: '🌐 English / Русский' },
     langSet: 'تم، سأكتب لك بالعربية من الآن. والتطبيق يُفتح بالعربية أيضًا.'
   }
 };
@@ -151,7 +151,7 @@ const web = (text, tab) => ({ text, web_app: { url: APP + '?lang=' + (/[А-Яа-
 const cb = (text, data) => ({ text, callback_data: data });
 const rows = (...r) => ({ reply_markup: { inline_keyboard: r } });
 const K = {
-  hello: L => rows([cb(L.b.new, 'hi:new'), cb(L.b.self, 'hi:self')], [cb(L.b.tool, 'hi:tool')], [web(L.b.app)], [cb(L.b.lang, 'lang')]),
+  hello: L => rows([cb(L.b.new, 'hi:new'), cb(L.b.self, 'hi:self')], [cb(L.b.tool, 'hi:tool')], [web(L.b.app)], [{ text: L.b.ch, url: CHANNEL }], [cb(L.b.lang, 'lang')]),
   new: L => rows([web(L.b.app)], [cb(L.b.trial, 'trial')]),
   self: L => rows([cb(L.b.trial, 'trial')], [web(L.b.read, 'signal')]),
   tool: L => rows([web(L.b.ind, 'ind')], [cb(L.b.trial, 'trial')]),
@@ -203,7 +203,7 @@ class Bot {
 
   card(u, p, head, extra, kind) {
     const who = '<a href="tg://user?id=' + u.id + '">' + esc([u.first_name, u.last_name].filter(Boolean).join(' ') || 'без имени') + '</a>' + (u.username ? ' (@' + esc(u.username) + ')' : '');
-    const info = [p.nick && 'Ник TradingView: <code>' + esc(p.nick) + '</code>', p.want && 'Срок: ' + T.ru.t[p.want], p.net && 'Сеть: ' + (/^USDT/.test(p.net) ? esc(p.net) : 'другая, обсудить лично'), p.who && 'О себе: ' + T.ru.b[p.who].toLowerCase(), p.trial && 'Пробный: ' + (p.trial > this.now ? 'до ' : 'был, закончился ') + date(p.trial, 'ru'), p.paid && 'Pro: ' + (p.paid > this.now ? 'до ' : 'закончился ') + date(p.paid, 'ru')].filter(Boolean);
+    const info = [p.nick && 'Ник TradingView: <code>' + esc(p.nick) + '</code>', p.want && 'Срок: ' + T.ru.t[p.want], p.net && 'Сеть: ' + (/^USDT/.test(p.net) ? esc(p.net) : 'другая, обсудить лично'), p.src && 'Пришёл из: ' + p.src, p.who && 'О себе: ' + T.ru.b[p.who].toLowerCase(), p.trial && 'Пробный: ' + (p.trial > this.now ? 'до ' : 'был, закончился ') + date(p.trial, 'ru'), p.paid && 'Pro: ' + (p.paid > this.now ? 'до ' : 'закончился ') + date(p.paid, 'ru')].filter(Boolean);
     const btn = kind === 'trial' ? [[cb('✅ Доступ открыл, 7 дней', 'a:trial:7:' + u.id)], [cb('3 дня', 'a:trial:3:' + u.id), cb('Оплатил месяц', 'a:paid:1:' + u.id)]] : kind === 'pay' ? [[cb('💰 Оплатил месяц', 'a:paid:1:' + u.id), cb('💰 Оплатил год', 'a:paid:12:' + u.id)]] : null;
     return this.say(ADMIN, head + '\nОт: ' + who + ', язык ' + ({ en: 'английский', ar: 'арабский' }[p.l] || 'русский') + ' (Telegram: ' + esc(u.language_code || '?') + ')' + (info.length ? '\n' + info.join('\n') : '') + (extra || '') + '\n\nОтветь на это сообщение, и ответ уйдёт человеку.\nid:' + u.id, { parse_mode: 'HTML', ...(btn ? { reply_markup: { inline_keyboard: btn } } : {}) });
   }
@@ -211,11 +211,19 @@ class Bot {
   // Шаг воронки: start, trial (ждём ник), pick (выбирает срок), nick (ник для Pro), net (сеть), wait (ждём оплату)
   async action(u, chat, act, p) {
     const sw = act.match(/^lang:(ru|en|ar)$/);
-    if (sw) { p.lang = p.l = sw[1]; await this.put(u.id, p); const N = T[p.l]; await this.say(chat, N.langSet); return p.step && p.step !== 'start' ? null : this.say(chat, N.hello(u.first_name), K.hello(N)); }
-    if (act === 'lang' || act === 'language') return this.say(chat, 'Language / اللغة / Язык', rows([cb('English', 'lang:en'), cb('العربية', 'lang:ar')], [cb('Русский', 'lang:ru')]));
+    if (sw) { p.lang = p.l = sw[1]; await this.put(u.id, p); const N = T[p.l]; const fresh = p.step === 'start' && !p.hi; p.hi = 1; await this.put(u.id, p);
+      if (!fresh) await this.say(chat, N.langSet); return p.step && p.step !== 'start' ? null : this.say(chat, N.hello(u.first_name), K.hello(N)); }
+    const ask = text => this.say(chat, text, rows([cb('English', 'lang:en'), cb('العربية', 'lang:ar')], [cb('Русский', 'lang:ru')]));
+    if (act === 'lang' || act === 'language') return ask('Language / اللغة / Язык');
     const L = T[p.l], go = s => { p.step = s; p.stepAt = this.now; p.nudged = 0; };
     const active = p.paid > this.now;
-    if (act === 'start') { if (!p.step) go('start'); await this.put(u.id, p); return this.say(chat, L.hello(u.first_name), K.hello(L)); }
+    if (act === 'start') {
+      if (!p.step) go('start');
+      await this.put(u.id, p);
+      // новый человек сначала выбирает язык, дальше всё на нём
+      if (!p.lang) return ask('Marshall Trade 👋\n\nChoose your language\nاختر لغتك\nВыбери язык');
+      p.hi = 1; await this.put(u.id, p); return this.say(chat, L.hello(u.first_name), K.hello(L));
+    }
     if (act.startsWith('hi:')) { const w = act.slice(3); if (!L.hi[w]) return; p.who = w; await this.put(u.id, p); return this.say(chat, L.hi[w], K[w](L)); }
     if (act === 'trial') {
       if (p.trial) return this.say(chat, L.had, K.buy(L));
@@ -251,6 +259,7 @@ class Bot {
     if (c) {
       // из приложения приходит, например, trial_en: действие и выбранный там язык
       const a = (c[1] === 'start' ? c[2] || 'start' : c[1]).match(/^(\w*?)(?:_(ru|en|ar))?$/); if (a[2]) p.lang = p.l = a[2];
+      if (a[1] === 'tv') p.src = 'TradingView'; // ссылка из профиля: t.me/MarshallTradeBot?start=tv
       return this.action(u, m.chat.id, a[1] || 'start', p);
     }
     const nick = text && findNick(text, p.step === 'trial' || p.step === 'nick');
@@ -382,13 +391,21 @@ async function appUser(data, token, now) {
 export default {
   async fetch(req, env, ctx) {
     const path = new URL(req.url).pathname;
-    if (path === '/lang') {
+    if (path === '/lang' || path === '/act') {
       const headers = { 'Access-Control-Allow-Origin': new URL(APP).origin, 'Access-Control-Allow-Methods': 'POST' };
       if (req.method !== 'POST') return new Response(null, { status: 204, headers });
       const text = await req.text(); let b = {}, u = null;
       try { b = text.length < 5000 ? JSON.parse(text) : {}; u = await appUser(String(b.d || ''), env.TELEGRAM_BOT_TOKEN, Date.now()); } catch (e) { u = null; }
       if (!u || !u.id || !/^(ru|en|ar)$/.test(b.l)) return new Response('no', { status: 403, headers });
-      const bot = new Bot(env), p = await bot.get(u.id); p.lang = p.l = b.l; await bot.put(u.id, p);
+      const bot = new Bot(env), p = await bot.get(u.id); p.lang = p.l = b.l;
+      if (path === '/act') { // кнопка приложения: бот сам пишет человеку, «Старт» нажимать не надо
+        if (!/^(trial|pay|question)$/.test(b.a)) return new Response('no', { status: 400, headers });
+        if (p.actAt && bot.now - p.actAt < 3000) return new Response('ok', { headers });
+        p.actAt = bot.now; if (!p.lead) p.lead = bot.now;
+        try { await bot.action(u, u.id, b.a, p); } catch (e) { if (e.code === 403 || e.code === 400) return new Response('start', { status: 409, headers }); throw e; }
+        return new Response('ok', { headers });
+      }
+      await bot.put(u.id, p);
       return new Response('ok', { headers });
     }
     if (req.method !== 'POST') return new Response(env.DB && env.TELEGRAM_BOT_TOKEN ? 'Marshall bot: ready' : 'Marshall bot: not configured');
