@@ -295,8 +295,12 @@ class Bot {
     }
     if (act === 'pay') { if (!active) { go('pick'); p.payAt = this.now; p.sq = { ...p.sq, pay: 0 }; } await this.put(u.id, p); return this.say(chat, L.pay, K.term(L, p.trial || p.paid)); }
     if (act === 'term:m' || act === 'term:y' || act === 'pay_month' || act === 'pay_year') {
-      p.want = /y/.test(act.split(/[:_]/)[1]) ? 'y' : 'm'; p.payAt = this.now; p.net = null; p.sq = { ...p.sq, pay: 0 };
+      const was = p.want, hot = p.hotAt || 0; p.want = /y/.test(act.split(/[:_]/)[1]) ? 'y' : 'm';
+      // команда узнаёт о покупателе сразу, а не после выбора сети; повторные нажатия в течение часа не шумят
+      const tell = p.want !== was || this.now - hot > HOUR; if (tell) p.hotAt = this.now;
+      p.payAt = this.now; p.net = null; p.sq = { ...p.sq, pay: 0 };
       go(p.nick ? 'net' : 'nick'); await this.put(u.id, p);
+      if (tell) await this.card(u, p, '⭐ Нажал «Оформить Pro», выбрал срок. Заявку ещё не закончил').catch(e => console.log('карточка не ушла: ' + e.message));
       return p.nick ? this.say(chat, L.sure(L.t[p.want], p.nick), K.net(L)) : this.say(chat, L.askNick(L.t[p.want]), field(L));
     }
     if (act.startsWith('net:')) {
@@ -484,7 +488,7 @@ export default {
       if (!u || !u.id || !/^(ru|en|ar)$/.test(b.l)) return new Response('no', { status: 403, headers });
       const bot = new Bot(env), p = await bot.get(u.id); p.lang = p.l = b.l;
       if (path === '/act') { // кнопка приложения: бот сам пишет человеку, «Старт» нажимать не надо
-        if (!/^(trial|pay|question|nick|ask)$/.test(b.a) || (b.a === 'ask' && !(typeof b.n === 'string' && b.n.trim().length > 1 && b.n.length < 1001)) || (b.a === 'nick' && !/^[A-Za-z0-9_.-]{3,40}$/.test(b.n))) return new Response('no', { status: 400, headers });
+        if (!/^(trial|pay|pay_month|pay_year|question|nick|ask)$/.test(b.a) || (b.a === 'ask' && !(typeof b.n === 'string' && b.n.trim().length > 1 && b.n.length < 1001)) || (b.a === 'nick' && !/^[A-Za-z0-9_.-]{3,40}$/.test(b.n))) return new Response('no', { status: 400, headers });
         if (p.actAt && bot.now - p.actAt < 3000) return new Response('ok', { headers });
         p.actAt = bot.now; if (!p.lead) p.lead = bot.now;
         try {
